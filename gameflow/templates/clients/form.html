@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block kicker %}Clients{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block actions %}<a class="btn ghost" href="{{ url_for('clients.detail', client_id=client_id) if client_id else url_for('clients.index') }}">Annuler</a>{% endblock %}
+{% block content %}
+<div class="card" style="max-width:820px">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <div class="field"><label>Nom *</label><input name="nomClient" value="{{ val(client, 'nomClient') }}" required maxlength="50"></div>
+      <div class="field"><label>Prénom *</label><input name="prenomClient" value="{{ val(client, 'prenomClient') }}" required maxlength="50"></div>
+      <div class="field"><label>Email * (unique)</label><input name="emailClient" type="email" value="{{ val(client, 'emailClient') }}" required maxlength="100"></div>
+      <div class="field"><label>Téléphone</label><input name="telephoneClient" value="{{ val(client, 'telephoneClient') }}" maxlength="20" placeholder="06 00 00 00 00"></div>
+      <div class="field full"><label>Adresse</label><input name="adresseClient" value="{{ val(client, 'adresseClient') }}" maxlength="150" placeholder="N° rue, code postal ville"></div>
+    </div>
+    <button class="btn primary" type="submit">Enregistrer</button>
+  </form>
+</div>
+{% endblock %}

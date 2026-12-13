@@ -1,0 +1,3417 @@
+{
+"CATEGORIE": [
+{
+"idCategorie": 1,
+"nomCategorie": "Consoles",
+"descriptionCategorie": "Consoles de salon et consoles portables."
+},
+{
+"idCategorie": 2,
+"nomCategorie": "Jeux vidéo",
+"descriptionCategorie": "Jeux en version physique (boîte) pour consoles."
+},
+{
+"idCategorie": 3,
+"nomCategorie": "Manettes",
+"descriptionCategorie": "Manettes officielles, éditions limitées et manettes pro."
+},
+{
+"idCategorie": 4,
+"nomCategorie": "Casques audio",
+"descriptionCategorie": "Casques gaming filaires et sans fil."
+},
+{
+"idCategorie": 5,
+"nomCategorie": "Claviers et souris",
+"descriptionCategorie": "Périphériques gaming pour PC."
+},
+{
+"idCategorie": 6,
+"nomCategorie": "Accessoires",
+"descriptionCategorie": "Stockage, recharge et accessoires divers."
+}
+],
+"PLATEFORME": [
+{
+"idPlateforme": 1,
+"nomPlateforme": "PlayStation 5"
+},
+{
+"idPlateforme": 2,
+"nomPlateforme": "PlayStation 4"
+},
+{
+"idPlateforme": 3,
+"nomPlateforme": "Xbox Series X|S"
+},
+{
+"idPlateforme": 4,
+"nomPlateforme": "Nintendo Switch 2"
+},
+{
+"idPlateforme": 5,
+"nomPlateforme": "Nintendo Switch"
+},
+{
+"idPlateforme": 6,
+"nomPlateforme": "PC"
+}
+],
+"CLIENT": [
+{
+"idClient": 1,
+"nomClient": "Martin",
+"prenomClient": "Lucas",
+"emailClient": "lucas.martin@example.org",
+"telephoneClient": "06 39 98 00 01",
+"adresseClient": "12 rue de la République, 69002 Lyon"
+},
+{
+"idClient": 2,
+"nomClient": "Bernard",
+"prenomClient": "Emma",
+"emailClient": "emma.bernard@example.net",
+"telephoneClient": "06 39 98 00 02",
+"adresseClient": "8 avenue Jean Jaurès, 31000 Toulouse"
+},
+{
+"idClient": 3,
+"nomClient": "Dubois",
+"prenomClient": "Hugo",
+"emailClient": "hugo.dubois@example.com",
+"telephoneClient": "06 39 98 00 03",
+"adresseClient": "25 boulevard Voltaire, 75011 Paris"
+},
+{
+"idClient": 4,
+"nomClient": "Thomas",
+"prenomClient": "Léa",
+"emailClient": "lea.thomas@example.org",
+"telephoneClient": "06 39 98 00 04",
+"adresseClient": "3 place du Marché, 35000 Rennes"
+},
+{
+"idClient": 5,
+"nomClient": "Robert",
+"prenomClient": "Nathan",
+"emailClient": "nathan.robert@example.net",
+"telephoneClient": "06 39 98 00 05",
+"adresseClient": "47 rue Nationale, 59000 Lille"
+},
+{
+"idClient": 6,
+"nomClient": "Richard",
+"prenomClient": "Chloé",
+"emailClient": "chloe.richard@example.com",
+"telephoneClient": "06 39 98 00 06",
+"adresseClient": "16 rue Sainte-Catherine, 33000 Bordeaux"
+},
+{
+"idClient": 7,
+"nomClient": "Petit",
+"prenomClient": "Yanis",
+"emailClient": "yanis.petit@example.org",
+"telephoneClient": "06 39 98 00 07",
+"adresseClient": "9 rue des Lilas, 44000 Nantes"
+},
+{
+"idClient": 8,
+"nomClient": "Durand",
+"prenomClient": "Manon",
+"emailClient": "manon.durand@example.net",
+"telephoneClient": "06 39 98 00 08",
+"adresseClient": "31 cours Mirabeau, 13100 Aix-en-Provence"
+},
+{
+"idClient": 9,
+"nomClient": "Leroy",
+"prenomClient": "Enzo",
+"emailClient": "enzo.leroy@example.com",
+"telephoneClient": "06 39 98 00 09",
+"adresseClient": "5 rue du Faubourg, 67000 Strasbourg"
+},
+{
+"idClient": 10,
+"nomClient": "Moreau",
+"prenomClient": "Inès",
+"emailClient": "ines.moreau@example.org",
+"telephoneClient": "06 39 98 00 10",
+"adresseClient": "22 avenue de la Gare, 34000 Montpellier"
+},
+{
+"idClient": 11,
+"nomClient": "Simon",
+"prenomClient": "Adam",
+"emailClient": "adam.simon@example.net",
+"telephoneClient": "06 39 98 00 11",
+"adresseClient": "14 rue Victor Hugo, 06000 Nice"
+},
+{
+"idClient": 12,
+"nomClient": "Laurent",
+"prenomClient": "Sarah",
+"emailClient": "sarah.laurent@example.com",
+"telephoneClient": "06 39 98 00 12",
+"adresseClient": "7 rue Pasteur, 77000 Melun"
+},
+{
+"idClient": 13,
+"nomClient": "Lefebvre",
+"prenomClient": "Rayan",
+"emailClient": "rayan.lefebvre@example.org",
+"telephoneClient": "06 39 98 00 13",
+"adresseClient": "18 allée des Tilleuls, 92100 Boulogne-Billancourt"
+},
+{
+"idClient": 14,
+"nomClient": "Michel",
+"prenomClient": "Camille",
+"emailClient": "camille.michel@example.net",
+"telephoneClient": "06 39 98 00 14",
+"adresseClient": "2 rue de Metz, 54000 Nancy"
+},
+{
+"idClient": 15,
+"nomClient": "Garcia",
+"prenomClient": "Mehdi",
+"emailClient": "mehdi.garcia@example.com",
+"telephoneClient": "06 39 98 00 15",
+"adresseClient": "40 avenue Foch, 51100 Reims"
+},
+{
+"idClient": 16,
+"nomClient": "David",
+"prenomClient": "Jade",
+"emailClient": "jade.david@example.org",
+"telephoneClient": "06 39 98 00 16",
+"adresseClient": "11 rue Gambetta, 37000 Tours"
+},
+{
+"idClient": 17,
+"nomClient": "Bertrand",
+"prenomClient": "Louis",
+"emailClient": "louis.bertrand@example.net",
+"telephoneClient": "06 39 98 00 17",
+"adresseClient": "28 quai de la Fosse, 44000 Nantes"
+},
+{
+"idClient": 18,
+"nomClient": "Roux",
+"prenomClient": "Lina",
+"emailClient": "lina.roux@example.com",
+"telephoneClient": "06 39 98 00 18",
+"adresseClient": "6 rue du Moulin, 21000 Dijon"
+},
+{
+"idClient": 19,
+"nomClient": "Vincent",
+"prenomClient": "Théo",
+"emailClient": "theo.vincent@example.org",
+"telephoneClient": "06 39 98 00 19",
+"adresseClient": "19 rue Jeanne d'Arc, 76000 Rouen"
+},
+{
+"idClient": 20,
+"nomClient": "Fournier",
+"prenomClient": "Zoé",
+"emailClient": "zoe.fournier@example.net",
+"telephoneClient": "06 39 98 00 20",
+"adresseClient": "33 boulevard de la Liberté, 13001 Marseille"
+},
+{
+"idClient": 21,
+"nomClient": "Morel",
+"prenomClient": "Ilyès",
+"emailClient": "ilyes.morel@example.com",
+"telephoneClient": "06 39 98 00 21",
+"adresseClient": "4 impasse des Rosiers, 38000 Grenoble"
+},
+{
+"idClient": 22,
+"nomClient": "Girard",
+"prenomClient": "Louise",
+"emailClient": "louise.girard@example.org",
+"telephoneClient": "06 39 98 00 22",
+"adresseClient": "15 rue Carnot, 80000 Amiens"
+},
+{
+"idClient": 23,
+"nomClient": "Andre",
+"prenomClient": "Gabriel",
+"emailClient": "gabriel.andre@example.net",
+"telephoneClient": "06 39 98 00 23",
+"adresseClient": "27 avenue Thiers, 06000 Nice"
+},
+{
+"idClient": 24,
+"nomClient": "Mercier",
+"prenomClient": "Nour",
+"emailClient": "nour.mercier@example.com",
+"telephoneClient": "06 39 98 00 24",
+"adresseClient": "10 rue de Brest, 29200 Brest"
+},
+{
+"idClient": 25,
+"nomClient": "Blanc",
+"prenomClient": "Tom",
+"emailClient": "tom.blanc@example.org",
+"telephoneClient": "06 39 98 00 25",
+"adresseClient": "21 rue du Château, 77000 Vaux-le-Pénil"
+}
+],
+"FOURNISSEUR": [
+{
+"idFournisseur": 1,
+"nomFournisseur": "PlayDistribution Europe",
+"emailFournisseur": "commandes@playdistrib.eu",
+"telephoneFournisseur": "01 42 68 55 10",
+"adresseFournisseur": "18 avenue des Champs-Élysées, 75008 Paris"
+},
+{
+"idFournisseur": 2,
+"nomFournisseur": "NordicArcade Wholesale",
+"emailFournisseur": "b2b@nordicarcade.se",
+"telephoneFournisseur": "04 72 31 84 20",
+"adresseFournisseur": "42 rue de la République, 69002 Lyon"
+},
+{
+"idFournisseur": 3,
+"nomFournisseur": "TechGear Iberia SL",
+"emailFournisseur": "logistica@techgeariberia.es",
+"telephoneFournisseur": "05 61 48 90 12",
+"adresseFournisseur": "7 boulevard de Strasbourg, 31000 Toulouse"
+}
+],
+"ENTREPOT": [
+{
+"idEntrepot": 1,
+"nomEntrepot": "Hub Nord Gameflow",
+"adresseEntrepot": "120 rue de la Logistique, 59000 Lille",
+"villeEntrepot": "Lille"
+},
+{
+"idEntrepot": 2,
+"nomEntrepot": "Hub Sud Gameflow",
+"adresseEntrepot": "85 boulevard du Littoral, 13002 Marseille",
+"villeEntrepot": "Marseille"
+}
+],
+"PRODUIT": [
+{
+"idProduit": 1,
+"prixVente": 7999900,
+"poidsProduit": 3.1,
+"stockMinimum": 5,
+"idCategorie": 1,
+"nomProduit": "Console PlayStation 5 Pro (2 To)",
+"descriptionProduit": "Console Sony PS5 Pro, SSD 2 To, sans lecteur de disque. Livrée avec une manette DualSense."
+},
+{
+"idProduit": 2,
+"prixVente": 5499900,
+"poidsProduit": 3.2,
+"stockMinimum": 8,
+"idCategorie": 1,
+"nomProduit": "Console PlayStation 5 Slim Standard (1 To)",
+"descriptionProduit": "Console Sony PS5 Slim avec lecteur Blu-ray Ultra HD, SSD 1 To."
+},
+{
+"idProduit": 3,
+"prixVente": 4999900,
+"poidsProduit": 2.6,
+"stockMinimum": 8,
+"idCategorie": 1,
+"nomProduit": "Console PlayStation 5 Slim Digital Edition (825 Go)",
+"descriptionProduit": "Console Sony PS5 Slim sans lecteur de disque, jeux en téléchargement uniquement."
+},
+{
+"idProduit": 4,
+"prixVente": 5999900,
+"poidsProduit": 4.45,
+"stockMinimum": 5,
+"idCategorie": 1,
+"nomProduit": "Console Xbox Series X (1 To)",
+"descriptionProduit": "Console Microsoft Xbox Series X avec lecteur de disque, SSD 1 To."
+},
+{
+"idProduit": 5,
+"prixVente": 3499900,
+"poidsProduit": 1.93,
+"stockMinimum": 5,
+"idCategorie": 1,
+"nomProduit": "Console Xbox Series S (512 Go)",
+"descriptionProduit": "Console Microsoft Xbox Series S tout numérique, SSD 512 Go."
+},
+{
+"idProduit": 6,
+"prixVente": 4699900,
+"poidsProduit": 0.53,
+"stockMinimum": 10,
+"idCategorie": 1,
+"nomProduit": "Console Nintendo Switch 2",
+"descriptionProduit": "Console hybride Nintendo Switch 2 avec manettes Joy-Con 2."
+},
+{
+"idProduit": 7,
+"prixVente": 3499900,
+"poidsProduit": 0.42,
+"stockMinimum": 5,
+"idCategorie": 1,
+"nomProduit": "Console Nintendo Switch - Modèle OLED",
+"descriptionProduit": "Console Nintendo Switch avec écran OLED 7 pouces."
+},
+{
+"idProduit": 8,
+"prixVente": 799900,
+"poidsProduit": 0.1,
+"stockMinimum": 50,
+"idCategorie": 2,
+"nomProduit": "Grand Theft Auto VI",
+"descriptionProduit": "Rockstar Games. Sorti le 19 novembre 2026, exclusivement sur PS5 et Xbox Series X|S."
+},
+{
+"idProduit": 9,
+"prixVente": 299900,
+"poidsProduit": 0.1,
+"stockMinimum": 10,
+"idCategorie": 2,
+"nomProduit": "Grand Theft Auto V",
+"descriptionProduit": "Rockstar Games. Édition PS4, PS5 et Xbox Series X|S."
+},
+{
+"idProduit": 10,
+"prixVente": 799900,
+"poidsProduit": 0.1,
+"stockMinimum": 15,
+"idCategorie": 2,
+"nomProduit": "Marvel's Wolverine",
+"descriptionProduit": "Insomniac Games. Sorti le 15 septembre 2026. Exclusivité PS5."
+},
+{
+"idProduit": 11,
+"prixVente": 699900,
+"poidsProduit": 0.1,
+"stockMinimum": 10,
+"idCategorie": 2,
+"nomProduit": "Ghost of Yotei",
+"descriptionProduit": "Sucker Punch Productions. Exclusivité PS5."
+},
+{
+"idProduit": 12,
+"prixVente": 799900,
+"poidsProduit": 0.1,
+"stockMinimum": 15,
+"idCategorie": 2,
+"nomProduit": "Call of Duty: Modern Warfare 4",
+"descriptionProduit": "Activision. Sorti le 23 octobre 2026."
+},
+{
+"idProduit": 13,
+"prixVente": 599900,
+"poidsProduit": 0.1,
+"stockMinimum": 10,
+"idCategorie": 2,
+"nomProduit": "Resident Evil Requiem",
+"descriptionProduit": "Capcom. Sorti le 27 février 2026."
+},
+{
+"idProduit": 14,
+"prixVente": 399900,
+"poidsProduit": 0.1,
+"stockMinimum": 10,
+"idCategorie": 2,
+"nomProduit": "Elden Ring",
+"descriptionProduit": "FromSoftware. Action-RPG en monde ouvert."
+},
+{
+"idProduit": 15,
+"prixVente": 699900,
+"poidsProduit": 0.1,
+"stockMinimum": 8,
+"idCategorie": 2,
+"nomProduit": "Elden Ring Tarnished Edition",
+"descriptionProduit": "FromSoftware. Version Nintendo Switch 2, sortie le 28 août 2026."
+},
+{
+"idProduit": 16,
+"prixVente": 799900,
+"poidsProduit": 0.1,
+"stockMinimum": 20,
+"idCategorie": 2,
+"nomProduit": "Mario Kart World",
+"descriptionProduit": "Nintendo. Exclusivité Nintendo Switch 2."
+},
+{
+"idProduit": 17,
+"prixVente": 699900,
+"poidsProduit": 0.1,
+"stockMinimum": 10,
+"idCategorie": 2,
+"nomProduit": "Donkey Kong Bananza",
+"descriptionProduit": "Nintendo. Exclusivité Nintendo Switch 2."
+},
+{
+"idProduit": 18,
+"prixVente": 599900,
+"poidsProduit": 0.1,
+"stockMinimum": 10,
+"idCategorie": 2,
+"nomProduit": "Légendes Pokémon : Z-A",
+"descriptionProduit": "Nintendo / The Pokémon Company."
+},
+{
+"idProduit": 19,
+"prixVente": 799900,
+"poidsProduit": 0.1,
+"stockMinimum": 8,
+"idCategorie": 2,
+"nomProduit": "The Legend of Zelda: Tears of the Kingdom - Nintendo Switch 2 Edition",
+"descriptionProduit": "Nintendo. Version améliorée pour Nintendo Switch 2."
+},
+{
+"idProduit": 20,
+"prixVente": 299900,
+"poidsProduit": 0.1,
+"stockMinimum": 10,
+"idCategorie": 2,
+"nomProduit": "Minecraft",
+"descriptionProduit": "Mojang Studios. Édition physique."
+},
+{
+"idProduit": 21,
+"prixVente": 399900,
+"poidsProduit": 0.1,
+"stockMinimum": 10,
+"idCategorie": 2,
+"nomProduit": "EA Sports FC 26",
+"descriptionProduit": "Electronic Arts. Saison 2025-2026."
+},
+{
+"idProduit": 22,
+"prixVente": 299900,
+"poidsProduit": 0.1,
+"stockMinimum": 8,
+"idCategorie": 2,
+"nomProduit": "Hogwarts Legacy : L'Héritage de Poudlard",
+"descriptionProduit": "Avalanche Software / Warner Bros. Games."
+},
+{
+"idProduit": 23,
+"prixVente": 699900,
+"poidsProduit": 0.1,
+"stockMinimum": 10,
+"idCategorie": 2,
+"nomProduit": "Tomb Raider: Legacy of Atlantis",
+"descriptionProduit": "Crystal Dynamics. Précommande - sortie prévue le 12 février 2027."
+},
+{
+"idProduit": 24,
+"prixVente": 699900,
+"poidsProduit": 0.1,
+"stockMinimum": 10,
+"idCategorie": 2,
+"nomProduit": "Resident Evil Veronica",
+"descriptionProduit": "Capcom. Précommande - sortie prévue en 2027 (date à confirmer)."
+},
+{
+"idProduit": 25,
+"prixVente": 799900,
+"poidsProduit": 0.1,
+"stockMinimum": 10,
+"idCategorie": 2,
+"nomProduit": "Final Fantasy VII Revelation",
+"descriptionProduit": "Square Enix. Précommande - sortie prévue le 8 avril 2027."
+},
+{
+"idProduit": 26,
+"prixVente": 699900,
+"poidsProduit": 0.1,
+"stockMinimum": 8,
+"idCategorie": 2,
+"nomProduit": "The Duskbloods",
+"descriptionProduit": "FromSoftware. Exclusivité Nintendo Switch 2. Précommande - sortie prévue en 2027 (date à confirmer)."
+},
+{
+"idProduit": 27,
+"prixVente": 699900,
+"poidsProduit": 0.1,
+"stockMinimum": 10,
+"idCategorie": 2,
+"nomProduit": "Pokémon Winds and Waves",
+"descriptionProduit": "Nintendo / The Pokémon Company. Précommande - sortie prévue en 2027 (date à confirmer)."
+},
+{
+"idProduit": 28,
+"prixVente": 799900,
+"poidsProduit": 0.1,
+"stockMinimum": 8,
+"idCategorie": 2,
+"nomProduit": "Kingdom Hearts IV",
+"descriptionProduit": "Square Enix. Précommande - sortie prévue en 2027 (date à confirmer)."
+},
+{
+"idProduit": 29,
+"prixVente": 749900,
+"poidsProduit": 0.28,
+"stockMinimum": 15,
+"idCategorie": 3,
+"nomProduit": "Manette sans fil DualSense",
+"descriptionProduit": "Manette officielle Sony pour PS5, compatible PC."
+},
+{
+"idProduit": 30,
+"prixVente": 849900,
+"poidsProduit": 0.28,
+"stockMinimum": 10,
+"idCategorie": 3,
+"nomProduit": "Manette DualSense - Édition limitée Grand Theft Auto VI",
+"descriptionProduit": "Édition limitée sortie le 19 novembre 2026 avec le jeu."
+},
+{
+"idProduit": 31,
+"prixVente": 2399900,
+"poidsProduit": 0.33,
+"stockMinimum": 5,
+"idCategorie": 3,
+"nomProduit": "Manette sans fil DualSense Edge",
+"descriptionProduit": "Manette pro Sony avec palettes arrière et sticks interchangeables."
+},
+{
+"idProduit": 32,
+"prixVente": 649900,
+"poidsProduit": 0.28,
+"stockMinimum": 10,
+"idCategorie": 3,
+"nomProduit": "Manette sans fil Xbox - Carbon Black",
+"descriptionProduit": "Manette officielle Microsoft pour Xbox Series X|S et PC."
+},
+{
+"idProduit": 33,
+"prixVente": 899900,
+"poidsProduit": 0.24,
+"stockMinimum": 8,
+"idCategorie": 3,
+"nomProduit": "Manette Pro Nintendo Switch 2",
+"descriptionProduit": "Manette officielle Nintendo pour Switch 2."
+},
+{
+"idProduit": 34,
+"prixVente": 1499900,
+"poidsProduit": 0.33,
+"stockMinimum": 5,
+"idCategorie": 4,
+"nomProduit": "Casque sans fil PULSE Elite",
+"descriptionProduit": "Casque officiel Sony pour PS5, compatible PC."
+},
+{
+"idProduit": 35,
+"prixVente": 1999900,
+"poidsProduit": 0.33,
+"stockMinimum": 5,
+"idCategorie": 4,
+"nomProduit": "Casque SteelSeries Arctis Nova 7",
+"descriptionProduit": "Casque sans fil multiplateforme."
+},
+{
+"idProduit": 36,
+"prixVente": 1099900,
+"poidsProduit": 0.31,
+"stockMinimum": 5,
+"idCategorie": 4,
+"nomProduit": "Casque sans fil Xbox",
+"descriptionProduit": "Casque officiel Microsoft pour Xbox Series X|S et PC."
+},
+{
+"idProduit": 37,
+"prixVente": 1999900,
+"poidsProduit": 0.95,
+"stockMinimum": 4,
+"idCategorie": 5,
+"nomProduit": "Clavier Logitech G PRO X TKL Lightspeed",
+"descriptionProduit": "Clavier mécanique sans fil, format sans pavé numérique."
+},
+{
+"idProduit": 38,
+"prixVente": 1699900,
+"poidsProduit": 0.06,
+"stockMinimum": 4,
+"idCategorie": 5,
+"nomProduit": "Souris Razer DeathAdder V3 Pro",
+"descriptionProduit": "Souris gaming sans fil ultra-légère."
+},
+{
+"idProduit": 39,
+"prixVente": 399900,
+"poidsProduit": 0.3,
+"stockMinimum": 5,
+"idCategorie": 6,
+"nomProduit": "Station de charge DualSense",
+"descriptionProduit": "Recharge simultanée de deux manettes DualSense."
+},
+{
+"idProduit": 40,
+"prixVente": 599900,
+"poidsProduit": 0.01,
+"stockMinimum": 8,
+"idCategorie": 6,
+"nomProduit": "Carte microSD Express SanDisk 256 Go",
+"descriptionProduit": "Carte mémoire compatible Nintendo Switch 2."
+},
+{
+"idProduit": 41,
+"prixVente": 1999900,
+"poidsProduit": 0.03,
+"stockMinimum": 3,
+"idCategorie": 6,
+"nomProduit": "Carte d'extension Seagate 1 To pour Xbox Series X|S",
+"descriptionProduit": "Extension de stockage officielle pour Xbox Series X|S."
+}
+],
+"COMPATIBLE": [
+{
+"idProduit": 1,
+"idPlateforme": 1
+},
+{
+"idProduit": 2,
+"idPlateforme": 1
+},
+{
+"idProduit": 3,
+"idPlateforme": 1
+},
+{
+"idProduit": 4,
+"idPlateforme": 3
+},
+{
+"idProduit": 5,
+"idPlateforme": 3
+},
+{
+"idProduit": 6,
+"idPlateforme": 4
+},
+{
+"idProduit": 7,
+"idPlateforme": 5
+},
+{
+"idProduit": 8,
+"idPlateforme": 1
+},
+{
+"idProduit": 8,
+"idPlateforme": 3
+},
+{
+"idProduit": 9,
+"idPlateforme": 1
+},
+{
+"idProduit": 9,
+"idPlateforme": 2
+},
+{
+"idProduit": 9,
+"idPlateforme": 3
+},
+{
+"idProduit": 10,
+"idPlateforme": 1
+},
+{
+"idProduit": 11,
+"idPlateforme": 1
+},
+{
+"idProduit": 12,
+"idPlateforme": 1
+},
+{
+"idProduit": 12,
+"idPlateforme": 3
+},
+{
+"idProduit": 13,
+"idPlateforme": 1
+},
+{
+"idProduit": 13,
+"idPlateforme": 3
+},
+{
+"idProduit": 13,
+"idPlateforme": 4
+},
+{
+"idProduit": 14,
+"idPlateforme": 1
+},
+{
+"idProduit": 14,
+"idPlateforme": 2
+},
+{
+"idProduit": 14,
+"idPlateforme": 3
+},
+{
+"idProduit": 15,
+"idPlateforme": 4
+},
+{
+"idProduit": 16,
+"idPlateforme": 4
+},
+{
+"idProduit": 17,
+"idPlateforme": 4
+},
+{
+"idProduit": 18,
+"idPlateforme": 4
+},
+{
+"idProduit": 18,
+"idPlateforme": 5
+},
+{
+"idProduit": 19,
+"idPlateforme": 4
+},
+{
+"idProduit": 20,
+"idPlateforme": 1
+},
+{
+"idProduit": 20,
+"idPlateforme": 2
+},
+{
+"idProduit": 20,
+"idPlateforme": 3
+},
+{
+"idProduit": 20,
+"idPlateforme": 5
+},
+{
+"idProduit": 21,
+"idPlateforme": 1
+},
+{
+"idProduit": 21,
+"idPlateforme": 2
+},
+{
+"idProduit": 21,
+"idPlateforme": 3
+},
+{
+"idProduit": 21,
+"idPlateforme": 4
+},
+{
+"idProduit": 21,
+"idPlateforme": 5
+},
+{
+"idProduit": 22,
+"idPlateforme": 1
+},
+{
+"idProduit": 22,
+"idPlateforme": 2
+},
+{
+"idProduit": 22,
+"idPlateforme": 3
+},
+{
+"idProduit": 22,
+"idPlateforme": 4
+},
+{
+"idProduit": 22,
+"idPlateforme": 5
+},
+{
+"idProduit": 23,
+"idPlateforme": 1
+},
+{
+"idProduit": 23,
+"idPlateforme": 3
+},
+{
+"idProduit": 23,
+"idPlateforme": 4
+},
+{
+"idProduit": 24,
+"idPlateforme": 1
+},
+{
+"idProduit": 24,
+"idPlateforme": 3
+},
+{
+"idProduit": 24,
+"idPlateforme": 4
+},
+{
+"idProduit": 25,
+"idPlateforme": 1
+},
+{
+"idProduit": 25,
+"idPlateforme": 3
+},
+{
+"idProduit": 25,
+"idPlateforme": 4
+},
+{
+"idProduit": 26,
+"idPlateforme": 4
+},
+{
+"idProduit": 27,
+"idPlateforme": 4
+},
+{
+"idProduit": 28,
+"idPlateforme": 1
+},
+{
+"idProduit": 28,
+"idPlateforme": 3
+},
+{
+"idProduit": 28,
+"idPlateforme": 4
+},
+{
+"idProduit": 29,
+"idPlateforme": 1
+},
+{
+"idProduit": 29,
+"idPlateforme": 6
+},
+{
+"idProduit": 30,
+"idPlateforme": 1
+},
+{
+"idProduit": 30,
+"idPlateforme": 6
+},
+{
+"idProduit": 31,
+"idPlateforme": 1
+},
+{
+"idProduit": 31,
+"idPlateforme": 6
+},
+{
+"idProduit": 32,
+"idPlateforme": 3
+},
+{
+"idProduit": 32,
+"idPlateforme": 6
+},
+{
+"idProduit": 33,
+"idPlateforme": 4
+},
+{
+"idProduit": 34,
+"idPlateforme": 1
+},
+{
+"idProduit": 34,
+"idPlateforme": 6
+},
+{
+"idProduit": 35,
+"idPlateforme": 1
+},
+{
+"idProduit": 35,
+"idPlateforme": 4
+},
+{
+"idProduit": 35,
+"idPlateforme": 5
+},
+{
+"idProduit": 35,
+"idPlateforme": 6
+},
+{
+"idProduit": 36,
+"idPlateforme": 3
+},
+{
+"idProduit": 36,
+"idPlateforme": 6
+},
+{
+"idProduit": 37,
+"idPlateforme": 6
+},
+{
+"idProduit": 38,
+"idPlateforme": 6
+},
+{
+"idProduit": 39,
+"idPlateforme": 1
+},
+{
+"idProduit": 40,
+"idPlateforme": 4
+},
+{
+"idProduit": 41,
+"idPlateforme": 3
+}
+],
+"COMMANDE": [
+{
+"idCommande": 1,
+"dateCommande": "2026-08-03 00:00:00",
+"idClient": 3,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 2,
+"dateCommande": "2026-08-06 00:00:00",
+"idClient": 7,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 3,
+"dateCommande": "2026-08-11 00:00:00",
+"idClient": 12,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 4,
+"dateCommande": "2026-08-14 00:00:00",
+"idClient": 1,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 5,
+"dateCommande": "2026-08-19 00:00:00",
+"idClient": 18,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 6,
+"dateCommande": "2026-08-22 00:00:00",
+"idClient": 9,
+"statutCommande": "Annulée"
+},
+{
+"idCommande": 7,
+"dateCommande": "2026-08-27 00:00:00",
+"idClient": 21,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 8,
+"dateCommande": "2026-09-02 00:00:00",
+"idClient": 5,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 9,
+"dateCommande": "2026-09-08 00:00:00",
+"idClient": 14,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 10,
+"dateCommande": "2026-09-15 00:00:00",
+"idClient": 2,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 11,
+"dateCommande": "2026-09-16 00:00:00",
+"idClient": 23,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 12,
+"dateCommande": "2026-09-24 00:00:00",
+"idClient": 10,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 13,
+"dateCommande": "2026-10-01 00:00:00",
+"idClient": 7,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 14,
+"dateCommande": "2026-10-06 00:00:00",
+"idClient": 16,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 15,
+"dateCommande": "2026-10-12 00:00:00",
+"idClient": 4,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 16,
+"dateCommande": "2026-10-19 00:00:00",
+"idClient": 11,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 17,
+"dateCommande": "2026-10-23 00:00:00",
+"idClient": 20,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 18,
+"dateCommande": "2026-10-27 00:00:00",
+"idClient": 6,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 19,
+"dateCommande": "2026-11-02 00:00:00",
+"idClient": 25,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 20,
+"dateCommande": "2026-11-05 00:00:00",
+"idClient": 13,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 21,
+"dateCommande": "2026-11-09 00:00:00",
+"idClient": 8,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 22,
+"dateCommande": "2026-11-12 00:00:00",
+"idClient": 17,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 23,
+"dateCommande": "2026-11-16 00:00:00",
+"idClient": 22,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 24,
+"dateCommande": "2026-11-18 00:00:00",
+"idClient": 1,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 25,
+"dateCommande": "2026-11-19 00:00:00",
+"idClient": 9,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 26,
+"dateCommande": "2026-11-20 00:00:00",
+"idClient": 15,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 27,
+"dateCommande": "2026-11-20 00:00:00",
+"idClient": 24,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 28,
+"dateCommande": "2026-11-21 00:00:00",
+"idClient": 19,
+"statutCommande": "Expédiée"
+},
+{
+"idCommande": 29,
+"dateCommande": "2026-11-22 00:00:00",
+"idClient": 3,
+"statutCommande": "Livrée"
+},
+{
+"idCommande": 30,
+"dateCommande": "2026-11-23 00:00:00",
+"idClient": 12,
+"statutCommande": "Expédiée"
+},
+{
+"idCommande": 31,
+"dateCommande": "2026-11-23 00:00:00",
+"idClient": 6,
+"statutCommande": "En préparation"
+},
+{
+"idCommande": 32,
+"dateCommande": "2026-11-24 00:00:00",
+"idClient": 10,
+"statutCommande": "En préparation"
+},
+{
+"idCommande": 33,
+"dateCommande": "2026-11-24 00:00:00",
+"idClient": 2,
+"statutCommande": "En préparation"
+},
+{
+"idCommande": 34,
+"dateCommande": "2026-11-25 00:00:00",
+"idClient": 14,
+"statutCommande": "En préparation"
+},
+{
+"idCommande": 35,
+"dateCommande": "2026-11-25 00:00:00",
+"idClient": 11,
+"statutCommande": "Annulée"
+},
+{
+"idCommande": 36,
+"dateCommande": "2026-10-30 00:00:00",
+"idClient": 5,
+"statutCommande": "Précommande"
+},
+{
+"idCommande": 37,
+"dateCommande": "2026-11-07 00:00:00",
+"idClient": 21,
+"statutCommande": "Précommande"
+},
+{
+"idCommande": 38,
+"dateCommande": "2026-11-13 00:00:00",
+"idClient": 16,
+"statutCommande": "Précommande"
+},
+{
+"idCommande": 39,
+"dateCommande": "2026-11-21 00:00:00",
+"idClient": 23,
+"statutCommande": "Précommande"
+},
+{
+"idCommande": 40,
+"dateCommande": "2026-11-24 00:00:00",
+"idClient": 13,
+"statutCommande": "Précommande"
+},
+{
+"idCommande": 41,
+"dateCommande": "2026-11-25 00:00:00",
+"idClient": 20,
+"statutCommande": "Précommande"
+}
+],
+"LIGNE_COMMANDE": [
+{
+"idCommande": 1,
+"idProduit": 6,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 4699900
+},
+{
+"idCommande": 1,
+"idProduit": 16,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 2,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 3,
+"idProduit": 2,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 5499900
+},
+{
+"idCommande": 3,
+"idProduit": 13,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 699900
+},
+{
+"idCommande": 3,
+"idProduit": 29,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 749900
+},
+{
+"idCommande": 4,
+"idProduit": 37,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 1999900
+},
+{
+"idCommande": 4,
+"idProduit": 38,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 1699900
+},
+{
+"idCommande": 5,
+"idProduit": 8,
+"quantiteCommande": 2,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 6,
+"idProduit": 4,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 5999900
+},
+{
+"idCommande": 7,
+"idProduit": 15,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 699900
+},
+{
+"idCommande": 7,
+"idProduit": 33,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 899900
+},
+{
+"idCommande": 8,
+"idProduit": 21,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 699900
+},
+{
+"idCommande": 8,
+"idProduit": 29,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 749900
+},
+{
+"idCommande": 9,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 9,
+"idProduit": 30,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 849900
+},
+{
+"idCommande": 10,
+"idProduit": 10,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 11,
+"idProduit": 1,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 7999900
+},
+{
+"idCommande": 11,
+"idProduit": 10,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 12,
+"idProduit": 17,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 699900
+},
+{
+"idCommande": 12,
+"idProduit": 18,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 599900
+},
+{
+"idCommande": 13,
+"idProduit": 35,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 1999900
+},
+{
+"idCommande": 14,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 15,
+"idProduit": 5,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 3499900
+},
+{
+"idCommande": 15,
+"idProduit": 32,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 649900
+},
+{
+"idCommande": 16,
+"idProduit": 11,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 699900
+},
+{
+"idCommande": 16,
+"idProduit": 14,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 399900
+},
+{
+"idCommande": 17,
+"idProduit": 12,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 18,
+"idProduit": 12,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 18,
+"idProduit": 36,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 1099900
+},
+{
+"idCommande": 19,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 19,
+"idProduit": 30,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 849900
+},
+{
+"idCommande": 20,
+"idProduit": 19,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 20,
+"idProduit": 40,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 599900
+},
+{
+"idCommande": 21,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 22,
+"idProduit": 2,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 5499900
+},
+{
+"idCommande": 22,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 23,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 23,
+"idProduit": 29,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 749900
+},
+{
+"idCommande": 24,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 25,
+"idProduit": 4,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 5999900
+},
+{
+"idCommande": 25,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 26,
+"idProduit": 3,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 4999900
+},
+{
+"idCommande": 26,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 27,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 27,
+"idProduit": 36,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 1099900
+},
+{
+"idCommande": 28,
+"idProduit": 1,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 7999900
+},
+{
+"idCommande": 28,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 28,
+"idProduit": 31,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 2399900
+},
+{
+"idCommande": 29,
+"idProduit": 13,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 599900
+},
+{
+"idCommande": 30,
+"idProduit": 8,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 31,
+"idProduit": 29,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 749900
+},
+{
+"idCommande": 31,
+"idProduit": 39,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 399900
+},
+{
+"idCommande": 32,
+"idProduit": 6,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 4699900
+},
+{
+"idCommande": 32,
+"idProduit": 17,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 699900
+},
+{
+"idCommande": 33,
+"idProduit": 20,
+"quantiteCommande": 2,
+"prixVenteUnitaire": 299900
+},
+{
+"idCommande": 33,
+"idProduit": 22,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 299900
+},
+{
+"idCommande": 34,
+"idProduit": 41,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 1999900
+},
+{
+"idCommande": 35,
+"idProduit": 31,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 2399900
+},
+{
+"idCommande": 36,
+"idProduit": 23,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 699900
+},
+{
+"idCommande": 37,
+"idProduit": 26,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 699900
+},
+{
+"idCommande": 38,
+"idProduit": 25,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+},
+{
+"idCommande": 39,
+"idProduit": 24,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 699900
+},
+{
+"idCommande": 40,
+"idProduit": 27,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 699900
+},
+{
+"idCommande": 41,
+"idProduit": 28,
+"quantiteCommande": 1,
+"prixVenteUnitaire": 799900
+}
+],
+"LIVRAISON": [
+{
+"idLivraison": 1,
+"dateExpedition": "2026-08-03 00:00:00",
+"datePrevue": "2026-08-05 00:00:00",
+"dateEffective": "2026-08-05 00:00:00",
+"idCommande": 1,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 2,
+"dateExpedition": "2026-11-19 00:00:00",
+"datePrevue": "2026-11-21 00:00:00",
+"dateEffective": "2026-11-21 00:00:00",
+"idCommande": 2,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 3,
+"dateExpedition": "2026-08-11 00:00:00",
+"datePrevue": "2026-08-13 00:00:00",
+"dateEffective": "2026-08-13 00:00:00",
+"idCommande": 3,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 4,
+"dateExpedition": "2026-08-14 00:00:00",
+"datePrevue": "2026-08-16 00:00:00",
+"dateEffective": "2026-08-16 00:00:00",
+"idCommande": 4,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 5,
+"dateExpedition": "2026-11-19 00:00:00",
+"datePrevue": "2026-11-21 00:00:00",
+"dateEffective": "2026-11-21 00:00:00",
+"idCommande": 5,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 6,
+"dateExpedition": "2026-08-28 00:00:00",
+"datePrevue": "2026-08-30 00:00:00",
+"dateEffective": "2026-08-30 00:00:00",
+"idCommande": 7,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 7,
+"dateExpedition": "2026-09-02 00:00:00",
+"datePrevue": "2026-09-04 00:00:00",
+"dateEffective": "2026-09-04 00:00:00",
+"idCommande": 8,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 8,
+"dateExpedition": "2026-11-19 00:00:00",
+"datePrevue": "2026-11-21 00:00:00",
+"dateEffective": "2026-11-22 00:00:00",
+"idCommande": 9,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 9,
+"dateExpedition": "2026-09-15 00:00:00",
+"datePrevue": "2026-09-17 00:00:00",
+"dateEffective": "2026-09-17 00:00:00",
+"idCommande": 10,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 10,
+"dateExpedition": "2026-09-16 00:00:00",
+"datePrevue": "2026-09-18 00:00:00",
+"dateEffective": "2026-09-18 00:00:00",
+"idCommande": 11,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 11,
+"dateExpedition": "2026-09-24 00:00:00",
+"datePrevue": "2026-09-26 00:00:00",
+"dateEffective": "2026-09-26 00:00:00",
+"idCommande": 12,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 12,
+"dateExpedition": "2026-10-01 00:00:00",
+"datePrevue": "2026-10-03 00:00:00",
+"dateEffective": "2026-10-03 00:00:00",
+"idCommande": 13,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 13,
+"dateExpedition": "2026-11-19 00:00:00",
+"datePrevue": "2026-11-21 00:00:00",
+"dateEffective": "2026-11-21 00:00:00",
+"idCommande": 14,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 14,
+"dateExpedition": "2026-10-12 00:00:00",
+"datePrevue": "2026-10-14 00:00:00",
+"dateEffective": "2026-10-14 00:00:00",
+"idCommande": 15,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 15,
+"dateExpedition": "2026-10-19 00:00:00",
+"datePrevue": "2026-10-21 00:00:00",
+"dateEffective": "2026-10-21 00:00:00",
+"idCommande": 16,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 16,
+"dateExpedition": "2026-10-23 00:00:00",
+"datePrevue": "2026-10-25 00:00:00",
+"dateEffective": "2026-10-25 00:00:00",
+"idCommande": 17,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 17,
+"dateExpedition": "2026-10-27 00:00:00",
+"datePrevue": "2026-10-29 00:00:00",
+"dateEffective": "2026-10-29 00:00:00",
+"idCommande": 18,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 18,
+"dateExpedition": "2026-11-19 00:00:00",
+"datePrevue": "2026-11-21 00:00:00",
+"dateEffective": "2026-11-21 00:00:00",
+"idCommande": 19,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 19,
+"dateExpedition": "2026-11-05 00:00:00",
+"datePrevue": "2026-11-07 00:00:00",
+"dateEffective": "2026-11-07 00:00:00",
+"idCommande": 20,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 20,
+"dateExpedition": "2026-11-19 00:00:00",
+"datePrevue": "2026-11-21 00:00:00",
+"dateEffective": "2026-11-22 00:00:00",
+"idCommande": 21,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 21,
+"dateExpedition": "2026-11-19 00:00:00",
+"datePrevue": "2026-11-21 00:00:00",
+"dateEffective": "2026-11-21 00:00:00",
+"idCommande": 22,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 22,
+"dateExpedition": "2026-11-19 00:00:00",
+"datePrevue": "2026-11-21 00:00:00",
+"dateEffective": "2026-11-22 00:00:00",
+"idCommande": 23,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 23,
+"dateExpedition": "2026-11-19 00:00:00",
+"datePrevue": "2026-11-21 00:00:00",
+"dateEffective": "2026-11-21 00:00:00",
+"idCommande": 24,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 24,
+"dateExpedition": "2026-11-19 00:00:00",
+"datePrevue": "2026-11-21 00:00:00",
+"dateEffective": "2026-11-21 00:00:00",
+"idCommande": 25,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 25,
+"dateExpedition": "2026-11-20 00:00:00",
+"datePrevue": "2026-11-22 00:00:00",
+"dateEffective": "2026-11-22 00:00:00",
+"idCommande": 26,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 26,
+"dateExpedition": "2026-11-24 00:00:00",
+"datePrevue": "2026-11-26 00:00:00",
+"dateEffective": "2026-11-26 00:00:00",
+"idCommande": 27,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 27,
+"dateExpedition": "2026-11-24 00:00:00",
+"datePrevue": "2026-11-26 00:00:00",
+"dateEffective": null,
+"idCommande": 28,
+"statutLivraison": "En cours"
+},
+{
+"idLivraison": 28,
+"dateExpedition": "2026-11-22 00:00:00",
+"datePrevue": "2026-11-24 00:00:00",
+"dateEffective": "2026-11-24 00:00:00",
+"idCommande": 29,
+"statutLivraison": "Livrée"
+},
+{
+"idLivraison": 29,
+"dateExpedition": "2026-11-25 00:00:00",
+"datePrevue": "2026-11-27 00:00:00",
+"dateEffective": null,
+"idCommande": 30,
+"statutLivraison": "En cours"
+}
+],
+"APPROVISIONNEMENT": [
+{
+"idApprovisionnement": 1,
+"dateApprovisionnement": "2026-07-20 00:00:00",
+"idFournisseur": 1,
+"statutApprovisionnement": "Reçu"
+},
+{
+"idApprovisionnement": 2,
+"dateApprovisionnement": "2026-07-24 00:00:00",
+"idFournisseur": 2,
+"statutApprovisionnement": "Reçu"
+},
+{
+"idApprovisionnement": 3,
+"dateApprovisionnement": "2026-07-28 00:00:00",
+"idFournisseur": 3,
+"statutApprovisionnement": "Reçu"
+},
+{
+"idApprovisionnement": 4,
+"dateApprovisionnement": "2026-08-21 00:00:00",
+"idFournisseur": 2,
+"statutApprovisionnement": "Reçu"
+},
+{
+"idApprovisionnement": 5,
+"dateApprovisionnement": "2026-09-08 00:00:00",
+"idFournisseur": 1,
+"statutApprovisionnement": "Reçu"
+},
+{
+"idApprovisionnement": 6,
+"dateApprovisionnement": "2026-10-14 00:00:00",
+"idFournisseur": 1,
+"statutApprovisionnement": "Partiellement reçu"
+},
+{
+"idApprovisionnement": 7,
+"dateApprovisionnement": "2026-11-10 00:00:00",
+"idFournisseur": 1,
+"statutApprovisionnement": "Reçu"
+},
+{
+"idApprovisionnement": 8,
+"dateApprovisionnement": "2026-11-13 00:00:00",
+"idFournisseur": 2,
+"statutApprovisionnement": "Reçu"
+},
+{
+"idApprovisionnement": 9,
+"dateApprovisionnement": "2026-11-22 00:00:00",
+"idFournisseur": 3,
+"statutApprovisionnement": "En cours"
+},
+{
+"idApprovisionnement": 10,
+"dateApprovisionnement": "2026-11-24 00:00:00",
+"idFournisseur": 1,
+"statutApprovisionnement": "En cours"
+}
+],
+"LIGNE_APPROVISIONNEMENT": [
+{
+"idApprovisionnement": 1,
+"idProduit": 1,
+"quantiteCommande": 10,
+"quantiteRecue": 10,
+"prixAchatUnitaire": 6800000
+},
+{
+"idApprovisionnement": 1,
+"idProduit": 2,
+"quantiteCommande": 30,
+"quantiteRecue": 30,
+"prixAchatUnitaire": 4675000
+},
+{
+"idApprovisionnement": 1,
+"idProduit": 3,
+"quantiteCommande": 20,
+"quantiteRecue": 20,
+"prixAchatUnitaire": 4250000
+},
+{
+"idApprovisionnement": 1,
+"idProduit": 9,
+"quantiteCommande": 35,
+"quantiteRecue": 35,
+"prixAchatUnitaire": 210000
+},
+{
+"idApprovisionnement": 1,
+"idProduit": 11,
+"quantiteCommande": 12,
+"quantiteRecue": 12,
+"prixAchatUnitaire": 490000
+},
+{
+"idApprovisionnement": 1,
+"idProduit": 13,
+"quantiteCommande": 30,
+"quantiteRecue": 30,
+"prixAchatUnitaire": 420000
+},
+{
+"idApprovisionnement": 1,
+"idProduit": 14,
+"quantiteCommande": 20,
+"quantiteRecue": 20,
+"prixAchatUnitaire": 280000
+},
+{
+"idApprovisionnement": 1,
+"idProduit": 21,
+"quantiteCommande": 25,
+"quantiteRecue": 25,
+"prixAchatUnitaire": 280000
+},
+{
+"idApprovisionnement": 1,
+"idProduit": 22,
+"quantiteCommande": 10,
+"quantiteRecue": 10,
+"prixAchatUnitaire": 210000
+},
+{
+"idApprovisionnement": 1,
+"idProduit": 29,
+"quantiteCommande": 40,
+"quantiteRecue": 40,
+"prixAchatUnitaire": 485000
+},
+{
+"idApprovisionnement": 1,
+"idProduit": 31,
+"quantiteCommande": 5,
+"quantiteRecue": 5,
+"prixAchatUnitaire": 1560000
+},
+{
+"idApprovisionnement": 1,
+"idProduit": 34,
+"quantiteCommande": 12,
+"quantiteRecue": 12,
+"prixAchatUnitaire": 900000
+},
+{
+"idApprovisionnement": 1,
+"idProduit": 39,
+"quantiteCommande": 15,
+"quantiteRecue": 15,
+"prixAchatUnitaire": 240000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 4,
+"quantiteCommande": 12,
+"quantiteRecue": 12,
+"prixAchatUnitaire": 5100000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 5,
+"quantiteCommande": 12,
+"quantiteRecue": 12,
+"prixAchatUnitaire": 2975000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 6,
+"quantiteCommande": 25,
+"quantiteRecue": 25,
+"prixAchatUnitaire": 3995000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 7,
+"quantiteCommande": 10,
+"quantiteRecue": 10,
+"prixAchatUnitaire": 2975000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 16,
+"quantiteCommande": 40,
+"quantiteRecue": 40,
+"prixAchatUnitaire": 560000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 17,
+"quantiteCommande": 20,
+"quantiteRecue": 20,
+"prixAchatUnitaire": 490000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 18,
+"quantiteCommande": 20,
+"quantiteRecue": 20,
+"prixAchatUnitaire": 420000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 19,
+"quantiteCommande": 15,
+"quantiteRecue": 15,
+"prixAchatUnitaire": 560000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 20,
+"quantiteCommande": 20,
+"quantiteRecue": 20,
+"prixAchatUnitaire": 210000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 32,
+"quantiteCommande": 15,
+"quantiteRecue": 15,
+"prixAchatUnitaire": 420000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 33,
+"quantiteCommande": 12,
+"quantiteRecue": 12,
+"prixAchatUnitaire": 585000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 36,
+"quantiteCommande": 10,
+"quantiteRecue": 10,
+"prixAchatUnitaire": 660000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 40,
+"quantiteCommande": 15,
+"quantiteRecue": 15,
+"prixAchatUnitaire": 360000
+},
+{
+"idApprovisionnement": 2,
+"idProduit": 41,
+"quantiteCommande": 6,
+"quantiteRecue": 6,
+"prixAchatUnitaire": 1200000
+},
+{
+"idApprovisionnement": 3,
+"idProduit": 35,
+"quantiteCommande": 10,
+"quantiteRecue": 10,
+"prixAchatUnitaire": 1200000
+},
+{
+"idApprovisionnement": 3,
+"idProduit": 37,
+"quantiteCommande": 8,
+"quantiteRecue": 8,
+"prixAchatUnitaire": 1200000
+},
+{
+"idApprovisionnement": 3,
+"idProduit": 38,
+"quantiteCommande": 8,
+"quantiteRecue": 8,
+"prixAchatUnitaire": 1020000
+},
+{
+"idApprovisionnement": 4,
+"idProduit": 15,
+"quantiteCommande": 15,
+"quantiteRecue": 15,
+"prixAchatUnitaire": 490000
+},
+{
+"idApprovisionnement": 5,
+"idProduit": 10,
+"quantiteCommande": 25,
+"quantiteRecue": 25,
+"prixAchatUnitaire": 560000
+},
+{
+"idApprovisionnement": 5,
+"idProduit": 29,
+"quantiteCommande": 30,
+"quantiteRecue": 30,
+"prixAchatUnitaire": 485000
+},
+{
+"idApprovisionnement": 6,
+"idProduit": 12,
+"quantiteCommande": 40,
+"quantiteRecue": 30,
+"prixAchatUnitaire": 560000
+},
+{
+"idApprovisionnement": 7,
+"idProduit": 8,
+"quantiteCommande": 150,
+"quantiteRecue": 150,
+"prixAchatUnitaire": 560000
+},
+{
+"idApprovisionnement": 7,
+"idProduit": 30,
+"quantiteCommande": 30,
+"quantiteRecue": 30,
+"prixAchatUnitaire": 550000
+},
+{
+"idApprovisionnement": 8,
+"idProduit": 6,
+"quantiteCommande": 20,
+"quantiteRecue": 20,
+"prixAchatUnitaire": 3995000
+},
+{
+"idApprovisionnement": 8,
+"idProduit": 16,
+"quantiteCommande": 20,
+"quantiteRecue": 20,
+"prixAchatUnitaire": 560000
+},
+{
+"idApprovisionnement": 9,
+"idProduit": 35,
+"quantiteCommande": 8,
+"quantiteRecue": 0,
+"prixAchatUnitaire": 1200000
+},
+{
+"idApprovisionnement": 9,
+"idProduit": 37,
+"quantiteCommande": 10,
+"quantiteRecue": 0,
+"prixAchatUnitaire": 1200000
+},
+{
+"idApprovisionnement": 9,
+"idProduit": 38,
+"quantiteCommande": 10,
+"quantiteRecue": 0,
+"prixAchatUnitaire": 1020000
+},
+{
+"idApprovisionnement": 10,
+"idProduit": 1,
+"quantiteCommande": 15,
+"quantiteRecue": 0,
+"prixAchatUnitaire": 6800000
+},
+{
+"idApprovisionnement": 10,
+"idProduit": 31,
+"quantiteCommande": 10,
+"quantiteRecue": 0,
+"prixAchatUnitaire": 1560000
+}
+],
+"STOCK": [
+{
+"idStock": 1,
+"quantiteDisponible": 5,
+"idProduit": 1,
+"idEntrepot": 1
+},
+{
+"idStock": 2,
+"quantiteDisponible": 3,
+"idProduit": 1,
+"idEntrepot": 2
+},
+{
+"idStock": 3,
+"quantiteDisponible": 16,
+"idProduit": 2,
+"idEntrepot": 1
+},
+{
+"idStock": 4,
+"quantiteDisponible": 12,
+"idProduit": 2,
+"idEntrepot": 2
+},
+{
+"idStock": 5,
+"quantiteDisponible": 11,
+"idProduit": 3,
+"idEntrepot": 1
+},
+{
+"idStock": 6,
+"quantiteDisponible": 8,
+"idProduit": 3,
+"idEntrepot": 2
+},
+{
+"idStock": 7,
+"quantiteDisponible": 7,
+"idProduit": 4,
+"idEntrepot": 1
+},
+{
+"idStock": 8,
+"quantiteDisponible": 4,
+"idProduit": 4,
+"idEntrepot": 2
+},
+{
+"idStock": 9,
+"quantiteDisponible": 7,
+"idProduit": 5,
+"idEntrepot": 1
+},
+{
+"idStock": 10,
+"quantiteDisponible": 4,
+"idProduit": 5,
+"idEntrepot": 2
+},
+{
+"idStock": 11,
+"quantiteDisponible": 24,
+"idProduit": 6,
+"idEntrepot": 1
+},
+{
+"idStock": 12,
+"quantiteDisponible": 20,
+"idProduit": 6,
+"idEntrepot": 2
+},
+{
+"idStock": 13,
+"quantiteDisponible": 10,
+"idProduit": 7,
+"idEntrepot": 1
+},
+{
+"idStock": 14,
+"quantiteDisponible": 97,
+"idProduit": 8,
+"idEntrepot": 1
+},
+{
+"idStock": 15,
+"quantiteDisponible": 38,
+"idProduit": 8,
+"idEntrepot": 2
+},
+{
+"idStock": 16,
+"quantiteDisponible": 20,
+"idProduit": 9,
+"idEntrepot": 1
+},
+{
+"idStock": 17,
+"quantiteDisponible": 15,
+"idProduit": 9,
+"idEntrepot": 2
+},
+{
+"idStock": 18,
+"quantiteDisponible": 10,
+"idProduit": 10,
+"idEntrepot": 1
+},
+{
+"idStock": 19,
+"quantiteDisponible": 13,
+"idProduit": 10,
+"idEntrepot": 2
+},
+{
+"idStock": 20,
+"quantiteDisponible": 11,
+"idProduit": 11,
+"idEntrepot": 2
+},
+{
+"idStock": 21,
+"quantiteDisponible": 15,
+"idProduit": 12,
+"idEntrepot": 1
+},
+{
+"idStock": 22,
+"quantiteDisponible": 13,
+"idProduit": 12,
+"idEntrepot": 2
+},
+{
+"idStock": 23,
+"quantiteDisponible": 16,
+"idProduit": 13,
+"idEntrepot": 1
+},
+{
+"idStock": 24,
+"quantiteDisponible": 12,
+"idProduit": 13,
+"idEntrepot": 2
+},
+{
+"idStock": 25,
+"quantiteDisponible": 10,
+"idProduit": 14,
+"idEntrepot": 1
+},
+{
+"idStock": 26,
+"quantiteDisponible": 9,
+"idProduit": 14,
+"idEntrepot": 2
+},
+{
+"idStock": 27,
+"quantiteDisponible": 14,
+"idProduit": 15,
+"idEntrepot": 2
+},
+{
+"idStock": 28,
+"quantiteDisponible": 34,
+"idProduit": 16,
+"idEntrepot": 1
+},
+{
+"idStock": 29,
+"quantiteDisponible": 25,
+"idProduit": 16,
+"idEntrepot": 2
+},
+{
+"idStock": 30,
+"quantiteDisponible": 19,
+"idProduit": 17,
+"idEntrepot": 2
+},
+{
+"idStock": 31,
+"quantiteDisponible": 19,
+"idProduit": 18,
+"idEntrepot": 2
+},
+{
+"idStock": 32,
+"quantiteDisponible": 14,
+"idProduit": 19,
+"idEntrepot": 1
+},
+{
+"idStock": 33,
+"quantiteDisponible": 20,
+"idProduit": 20,
+"idEntrepot": 2
+},
+{
+"idStock": 34,
+"quantiteDisponible": 14,
+"idProduit": 21,
+"idEntrepot": 1
+},
+{
+"idStock": 35,
+"quantiteDisponible": 10,
+"idProduit": 21,
+"idEntrepot": 2
+},
+{
+"idStock": 36,
+"quantiteDisponible": 10,
+"idProduit": 22,
+"idEntrepot": 2
+},
+{
+"idStock": 37,
+"quantiteDisponible": 42,
+"idProduit": 29,
+"idEntrepot": 1
+},
+{
+"idStock": 38,
+"quantiteDisponible": 25,
+"idProduit": 29,
+"idEntrepot": 2
+},
+{
+"idStock": 39,
+"quantiteDisponible": 18,
+"idProduit": 30,
+"idEntrepot": 1
+},
+{
+"idStock": 40,
+"quantiteDisponible": 10,
+"idProduit": 30,
+"idEntrepot": 2
+},
+{
+"idStock": 41,
+"quantiteDisponible": 2,
+"idProduit": 31,
+"idEntrepot": 1
+},
+{
+"idStock": 42,
+"quantiteDisponible": 2,
+"idProduit": 31,
+"idEntrepot": 2
+},
+{
+"idStock": 43,
+"quantiteDisponible": 14,
+"idProduit": 32,
+"idEntrepot": 1
+},
+{
+"idStock": 44,
+"quantiteDisponible": 11,
+"idProduit": 33,
+"idEntrepot": 2
+},
+{
+"idStock": 45,
+"quantiteDisponible": 12,
+"idProduit": 34,
+"idEntrepot": 1
+},
+{
+"idStock": 46,
+"quantiteDisponible": 9,
+"idProduit": 35,
+"idEntrepot": 1
+},
+{
+"idStock": 47,
+"quantiteDisponible": 4,
+"idProduit": 36,
+"idEntrepot": 1
+},
+{
+"idStock": 48,
+"quantiteDisponible": 4,
+"idProduit": 36,
+"idEntrepot": 2
+},
+{
+"idStock": 49,
+"quantiteDisponible": 7,
+"idProduit": 37,
+"idEntrepot": 2
+},
+{
+"idStock": 50,
+"quantiteDisponible": 7,
+"idProduit": 38,
+"idEntrepot": 2
+},
+{
+"idStock": 51,
+"quantiteDisponible": 15,
+"idProduit": 39,
+"idEntrepot": 2
+},
+{
+"idStock": 52,
+"quantiteDisponible": 14,
+"idProduit": 40,
+"idEntrepot": 1
+},
+{
+"idStock": 53,
+"quantiteDisponible": 6,
+"idProduit": 41,
+"idEntrepot": 1
+}
+],
+"MOUVEMENT_STOCK": [
+{
+"idMouvement": 1,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 6,
+"idStock": 1,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 2,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 4,
+"idStock": 2,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 3,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 18,
+"idStock": 3,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 4,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 12,
+"idStock": 4,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 5,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 12,
+"idStock": 5,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 6,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 8,
+"idStock": 6,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 7,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 20,
+"idStock": 16,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 8,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 17,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 9,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 12,
+"idStock": 20,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 10,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 18,
+"idStock": 23,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 11,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 12,
+"idStock": 24,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 12,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 25,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 13,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 26,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 14,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 34,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 15,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 35,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 16,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 36,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 17,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 25,
+"idStock": 37,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 18,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 38,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 19,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 3,
+"idStock": 41,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 20,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 2,
+"idStock": 42,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 21,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 12,
+"idStock": 45,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 22,
+"dateMouvement": "2026-07-23 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 51,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°1"
+},
+{
+"idMouvement": 23,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 8,
+"idStock": 7,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 24,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 4,
+"idStock": 8,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 25,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 8,
+"idStock": 9,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 26,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 4,
+"idStock": 10,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 27,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 11,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 28,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 12,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 29,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 13,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 30,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 25,
+"idStock": 28,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 31,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 29,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 32,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 20,
+"idStock": 30,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 33,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 20,
+"idStock": 31,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 34,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 32,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 35,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 20,
+"idStock": 33,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 36,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 43,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 37,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 12,
+"idStock": 44,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 38,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 5,
+"idStock": 47,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 39,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 5,
+"idStock": 48,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 40,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 52,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 41,
+"dateMouvement": "2026-07-27 00:00:00",
+"quantiteMouvement": 6,
+"idStock": 53,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°2"
+},
+{
+"idMouvement": 42,
+"dateMouvement": "2026-07-31 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 46,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°3"
+},
+{
+"idMouvement": 43,
+"dateMouvement": "2026-07-31 00:00:00",
+"quantiteMouvement": 8,
+"idStock": 49,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°3"
+},
+{
+"idMouvement": 44,
+"dateMouvement": "2026-07-31 00:00:00",
+"quantiteMouvement": 8,
+"idStock": 50,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°3"
+},
+{
+"idMouvement": 45,
+"dateMouvement": "2026-08-03 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 11,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°1"
+},
+{
+"idMouvement": 46,
+"dateMouvement": "2026-08-03 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 28,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°1"
+},
+{
+"idMouvement": 47,
+"dateMouvement": "2026-08-11 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 3,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°3"
+},
+{
+"idMouvement": 48,
+"dateMouvement": "2026-08-11 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 23,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°3"
+},
+{
+"idMouvement": 49,
+"dateMouvement": "2026-08-11 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 37,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°3"
+},
+{
+"idMouvement": 50,
+"dateMouvement": "2026-08-14 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 49,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°4"
+},
+{
+"idMouvement": 51,
+"dateMouvement": "2026-08-14 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 50,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°4"
+},
+{
+"idMouvement": 52,
+"dateMouvement": "2026-08-26 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 27,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°4"
+},
+{
+"idMouvement": 53,
+"dateMouvement": "2026-08-28 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 27,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°7"
+},
+{
+"idMouvement": 54,
+"dateMouvement": "2026-08-28 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 44,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°7"
+},
+{
+"idMouvement": 55,
+"dateMouvement": "2026-09-02 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 34,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°8"
+},
+{
+"idMouvement": 56,
+"dateMouvement": "2026-09-02 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 37,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°8"
+},
+{
+"idMouvement": 57,
+"dateMouvement": "2026-09-11 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 18,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°5"
+},
+{
+"idMouvement": 58,
+"dateMouvement": "2026-09-11 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 19,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°5"
+},
+{
+"idMouvement": 59,
+"dateMouvement": "2026-09-11 00:00:00",
+"quantiteMouvement": 20,
+"idStock": 37,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°5"
+},
+{
+"idMouvement": 60,
+"dateMouvement": "2026-09-11 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 38,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°5"
+},
+{
+"idMouvement": 61,
+"dateMouvement": "2026-09-15 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 19,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°10"
+},
+{
+"idMouvement": 62,
+"dateMouvement": "2026-09-16 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 2,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°11"
+},
+{
+"idMouvement": 63,
+"dateMouvement": "2026-09-16 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 19,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°11"
+},
+{
+"idMouvement": 64,
+"dateMouvement": "2026-09-24 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 30,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°12"
+},
+{
+"idMouvement": 65,
+"dateMouvement": "2026-09-24 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 31,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°12"
+},
+{
+"idMouvement": 66,
+"dateMouvement": "2026-10-01 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 46,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°13"
+},
+{
+"idMouvement": 67,
+"dateMouvement": "2026-10-12 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 9,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°15"
+},
+{
+"idMouvement": 68,
+"dateMouvement": "2026-10-12 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 43,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°15"
+},
+{
+"idMouvement": 69,
+"dateMouvement": "2026-10-19 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 21,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°6"
+},
+{
+"idMouvement": 70,
+"dateMouvement": "2026-10-19 00:00:00",
+"quantiteMouvement": 15,
+"idStock": 22,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°6"
+},
+{
+"idMouvement": 71,
+"dateMouvement": "2026-10-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 20,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°16"
+},
+{
+"idMouvement": 72,
+"dateMouvement": "2026-10-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 26,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°16"
+},
+{
+"idMouvement": 73,
+"dateMouvement": "2026-10-23 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 22,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°17"
+},
+{
+"idMouvement": 74,
+"dateMouvement": "2026-10-27 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 22,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°18"
+},
+{
+"idMouvement": 75,
+"dateMouvement": "2026-10-27 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 48,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°18"
+},
+{
+"idMouvement": 76,
+"dateMouvement": "2026-11-05 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 32,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°20"
+},
+{
+"idMouvement": 77,
+"dateMouvement": "2026-11-05 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 52,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°20"
+},
+{
+"idMouvement": 78,
+"dateMouvement": "2026-11-14 00:00:00",
+"quantiteMouvement": 110,
+"idStock": 14,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°7"
+},
+{
+"idMouvement": 79,
+"dateMouvement": "2026-11-14 00:00:00",
+"quantiteMouvement": 40,
+"idStock": 15,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°7"
+},
+{
+"idMouvement": 80,
+"dateMouvement": "2026-11-14 00:00:00",
+"quantiteMouvement": 20,
+"idStock": 39,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°7"
+},
+{
+"idMouvement": 81,
+"dateMouvement": "2026-11-14 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 40,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°7"
+},
+{
+"idMouvement": 82,
+"dateMouvement": "2026-11-17 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 11,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°8"
+},
+{
+"idMouvement": 83,
+"dateMouvement": "2026-11-17 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 12,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°8"
+},
+{
+"idMouvement": 84,
+"dateMouvement": "2026-11-17 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 28,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°8"
+},
+{
+"idMouvement": 85,
+"dateMouvement": "2026-11-17 00:00:00",
+"quantiteMouvement": 10,
+"idStock": 29,
+"typeMouvement": "Entrée",
+"motifMouvement": "Réception approvisionnement n°8"
+},
+{
+"idMouvement": 86,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 14,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°2"
+},
+{
+"idMouvement": 87,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 2,
+"idStock": 14,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°5"
+},
+{
+"idMouvement": 88,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 14,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°9"
+},
+{
+"idMouvement": 89,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 39,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°9"
+},
+{
+"idMouvement": 90,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 14,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°14"
+},
+{
+"idMouvement": 91,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 14,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°19"
+},
+{
+"idMouvement": 92,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 39,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°19"
+},
+{
+"idMouvement": 93,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 15,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°21"
+},
+{
+"idMouvement": 94,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 3,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°22"
+},
+{
+"idMouvement": 95,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 14,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°22"
+},
+{
+"idMouvement": 96,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 14,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°23"
+},
+{
+"idMouvement": 97,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 37,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°23"
+},
+{
+"idMouvement": 98,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 15,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°24"
+},
+{
+"idMouvement": 99,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 7,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°25"
+},
+{
+"idMouvement": 100,
+"dateMouvement": "2026-11-19 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 14,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°25"
+},
+{
+"idMouvement": 101,
+"dateMouvement": "2026-11-20 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 5,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°26"
+},
+{
+"idMouvement": 102,
+"dateMouvement": "2026-11-20 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 14,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°26"
+},
+{
+"idMouvement": 103,
+"dateMouvement": "2026-11-22 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 23,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°29"
+},
+{
+"idMouvement": 104,
+"dateMouvement": "2026-11-24 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 14,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°27"
+},
+{
+"idMouvement": 105,
+"dateMouvement": "2026-11-24 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 47,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°27"
+},
+{
+"idMouvement": 106,
+"dateMouvement": "2026-11-24 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 1,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°28"
+},
+{
+"idMouvement": 107,
+"dateMouvement": "2026-11-24 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 14,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°28"
+},
+{
+"idMouvement": 108,
+"dateMouvement": "2026-11-24 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 41,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°28"
+},
+{
+"idMouvement": 109,
+"dateMouvement": "2026-11-25 00:00:00",
+"quantiteMouvement": 1,
+"idStock": 14,
+"typeMouvement": "Sortie",
+"motifMouvement": "Commande n°30"
+}
+]
+}

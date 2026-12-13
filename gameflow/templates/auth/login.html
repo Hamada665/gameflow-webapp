@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Connexion{% endblock %}
+{% block body %}
+<div class="login-page">
+  <div class="login-art">
+    <div class="invader" aria-hidden="true"></div>
+    <div class="tagline">BASE DE DONNÉES · DISTRIBUTEUR GAMING</div>
+  </div>
+  <div class="login-box">
+    <div class="login-card">
+      <div class="page-kicker">Bienvenue sur</div>
+      <div class="brand-name">GAMEFLOW</div>
+      <p class="muted">Connectez-vous pour gérer les ventes, le catalogue et la logistique.</p>
+      {% if error %}<div class="flash error mb">{{ error }}</div>{% endif %}
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}<div class="flash {{ cat }} mb">{{ msg }}</div>{% endfor %}
+      {% endwith %}
+      <form method="post" class="mt">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <label for="login">Identifiant</label>
+          <input id="login" name="login" autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn primary" type="submit" style="width:100%">Se connecter</button>
+      </form>
+      <div class="demo-hint">
+        Compte de démonstration en lecture seule : identifiant <b>demo</b>.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

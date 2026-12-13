@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Fournisseur{% endblock %}
+{% block kicker %}Logistique{% endblock %}
+{% block heading %}{{ 'Modifier le fournisseur' if supplier_id else 'Nouveau fournisseur' }}{% endblock %}
+{% block actions %}<a class="btn ghost" href="{{ url_for('logistique.suppliers') }}">Annuler</a>{% endblock %}
+{% block content %}
+<div class="card" style="max-width:820px">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <div class="field full"><label>Nom *</label><input name="nomFournisseur" value="{{ val(s, 'nomFournisseur') }}" required maxlength="100"></div>
+      <div class="field"><label>Email</label><input type="email" name="emailFournisseur" value="{{ val(s, 'emailFournisseur') }}" maxlength="100"></div>
+      <div class="field"><label>Téléphone</label><input name="telephoneFournisseur" value="{{ val(s, 'telephoneFournisseur') }}" maxlength="20"></div>
+      <div class="field full"><label>Adresse</label><input name="adresseFournisseur" value="{{ val(s, 'adresseFournisseur') }}" maxlength="150"></div>
+    </div>
+    <button class="btn primary" type="submit">Enregistrer</button>
+  </form>
+</div>
+{% endblock %}

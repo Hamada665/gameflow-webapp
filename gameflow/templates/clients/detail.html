@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import status %}
+{% block title %}{{ client.prenomclient }} {{ client.nomclient }}{% endblock %}
+{% block kicker %}Client n°{{ client.idclient }}{% endblock %}
+{% block heading %}{{ client.prenomclient }} {{ client.nomclient }}{% endblock %}
+{% block actions %}
+  <a class="btn ghost" href="{{ url_for('clients.index') }}">← Clients</a>
+  <a class="btn" href="{{ url_for('clients.edit', client_id=client.idclient) }}">Modifier</a>
+  <form class="inline" method="post" action="{{ url_for('clients.delete', client_id=client.idclient) }}"
+        data-confirm="Supprimer ce client ? (refusé s'il a des commandes)">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn danger" type="submit">Supprimer</button>
+  </form>
+  <a class="btn primary" href="{{ url_for('commandes.create', client=client.idclient) }}">+ Commande</a>
+{% endblock %}
+{% block content %}
+<div class="grid g-12">
+  <div class="card">
+    <div class="detail-head mb">
+      <div class="avatar" style="width:64px;height:64px;font-size:20px;border-radius:16px">{{ client.prenomclient[:1] }}{{ client.nomclient[:1] }}</div>
+      <div><h2 style="margin:0">{{ client.prenomclient }} {{ client.nomclient }}</h2><div class="dim">Client n°{{ client.idclient }}</div></div>
+    </div>
+    <dl class="kv">
+      <dt>Email</dt><dd>{{ client.emailclient }}</dd>
+      <dt>Téléphone</dt><dd class="mono">{{ client.telephoneclient or "—" }}</dd>
+      <dt>Adresse</dt><dd>{{ client.adresseclient or "—" }}</dd>
+      <dt>Commandes</dt><dd>{{ orders|length }}</dd>
+      <dt>Total dépensé</dt><dd style="color:var(--yellow)">{{ spent|euro }}</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Historique des commandes</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>N°</th><th>Date</th><th>Statut</th><th>Livraison</th><th class="num">Lignes</th><th class="num">Total</th></tr></thead>
+      <tbody>
+      {% for o in orders %}
+        <tr data-href="{{ url_for('commandes.detail', order_id=o.idcommande) }}">
+          <td><b>#{{ o.idcommande }}</b></td><td>{{ o.datecommande|date_fr }}</td><td>{{ status(o.statutcommande) }}</td>
+          <td>{{ status(o.statutlivraison) if o.statutlivraison else "—" }}</td>
+          <td class="num">{{ o.nb_lignes }}</td><td class="num"><b>{{ o.total|euro }}</b></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="empty">Ce client n'a encore passé aucune commande (cardinalité 0,n).</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+</div>
+{% endblock %}

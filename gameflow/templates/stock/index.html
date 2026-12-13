@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import thumb %}
+{% block title %}Stock{% endblock %}
+{% block kicker %}Logistique · tables STOCK et ENTREPOT{% endblock %}
+{% block heading %}Stock{% endblock %}
+{% block actions %}<a class="btn ghost" href="{{ url_for('stock.movements') }}">Historique des mouvements</a>{% endblock %}
+{% block content %}
+<div class="grid g-4 mb">
+  <div class="card kpi hero"><div class="kpi-label">Valeur du stock</div><div class="kpi-value">{{ value.valeur|euro }}</div><div class="kpi-sub">au prix de vente catalogue</div></div>
+  {% for w in by_warehouse %}
+  <div class="card kpi" style="--c: {{ ['var(--pink)', 'var(--orange)', 'var(--yellow)'][loop.index0 % 3] }}">
+    <div class="kpi-label">{{ w.nomentrepot }}</div><div class="kpi-value">{{ w.unites }} u.</div>
+    <div class="kpi-sub">{{ w.villeentrepot }} · {{ w.references }} référence(s)</div></div>
+  {% endfor %}
+  <a class="card kpi" style="--c: var(--pink)" href="{{ url_for('stock.index', alertes=1) }}">
+    <div class="kpi-label">Alertes</div><div class="kpi-value" style="color:var(--pink)">{{ nb_alerts }}</div><div class="kpi-sub">produit(s) sous le minimum</div></a>
+</div>
+
+<div class="grid g-21">
+  <div>
+    <div class="tabs">
+      <a class="tab {{ 'active' if not cat and not only_alerts }}" href="{{ url_for('stock.index') }}">Tout</a>
+      <a class="tab {{ 'active' if only_alerts }}" href="{{ url_for('stock.index', alertes=1) }}">Alertes</a>
+      {% for c in categories %}<a class="tab {{ 'active' if cat == c.idcategorie }}" href="{{ url_for('stock.index', categorie=c.idcategorie) }}">{{ c.nomcategorie }}</a>{% endfor %}
+    </div>
+    <div class="card">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Produit</th>{% for w in warehouses %}<th class="num">{{ w.villeentrepot }}</th>{% endfor %}<th class="num">Total</th><th class="num">Min.</th><th></th></tr></thead>
+        <tbody>
+        {% for r in rows %}
+          {% set low = r.total < r.stockminimum %}
+          <tr data-href="{{ url_for('produits.detail', product_id=r.idproduit) }}">
+            <td><div class="cell-product">{{ thumb(r.idproduit) }}<div><b>{{ r.nomproduit }}</b><div class="dim" style="font-size:12px">{{ r.nomcategorie }}</div></div></div></td>
+            {% for w in warehouses %}<td class="num">{{ r.par_entrepot.get(w.identrepot|string) if r.par_entrepot.get(w.identrepot|string) is not none else "—" }}</td>{% endfor %}
+            <td class="num"><b>{{ r.total }}</b></td><td class="num dim">{{ r.stockminimum }}</td>
+            <td>{% if low %}<span class="badge b-alerte">alerte</span>{% else %}<span class="badge b-ok">ok</span>{% endif %}</td>
+          </tr>
+        {% else %}<tr><td colspan="6" class="empty">Rien à afficher.</td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="card" style="align-self:start">
+    <h2>Ajuster le stock</h2>
+    <p class="dim" style="font-size:13px;margin-top:0">Inventaire, casse, retour… Chaque ajustement crée une ligne dans MOUVEMENT_STOCK.</p>
+    <form method="post" action="{{ url_for('stock.adjust') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field"><label>Produit</label><select name="idProduit" required>
+        {% for r in rows|sort(attribute='nomproduit') %}<option value="{{ r.idproduit }}">{{ r.nomproduit }}</option>{% endfor %}</select></div>
+      <div class="field"><label>Entrepôt</label><select name="idEntrepot">
+        {% for w in warehouses %}<option value="{{ w.identrepot }}">{{ w.nomentrepot }} ({{ w.villeentrepot }})</option>{% endfor %}</select></div>
+      <div class="form-grid">
+        <div class="field"><label>Sens</label><select name="sens"><option value="entree">Entrée (+)</option><option value="sortie">Sortie (−)</option></select></div>
+        <div class="field"><label>Quantité</label><input type="number" name="quantite" min="1" value="1" required></div>
+      </div>
+      <div class="field"><label>Motif *</label><input name="motif" required placeholder="Inventaire de fin de mois"></div>
+      <button class="btn primary" type="submit" style="width:100%">Enregistrer le mouvement</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

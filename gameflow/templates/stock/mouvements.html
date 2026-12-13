@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import thumb %}
+{% block title %}Mouvements de stock{% endblock %}
+{% block kicker %}Logistique · table MOUVEMENT_STOCK{% endblock %}
+{% block heading %}Mouvements de stock{% endblock %}
+{% block actions %}<a class="btn ghost" href="{{ url_for('stock.index') }}">← Stock</a>{% endblock %}
+{% block content %}
+<form class="filters" method="get">
+  <select name="type" onchange="this.form.submit()">
+    <option value="">Entrées et sorties</option>
+    <option value="Entrée" {{ 'selected' if kind == 'Entrée' }}>Entrées</option>
+    <option value="Sortie" {{ 'selected' if kind == 'Sortie' }}>Sorties</option>
+  </select>
+  <select name="produit" onchange="this.form.submit()">
+    <option value="">Tous les produits</option>
+    {% for p in products %}<option value="{{ p.idproduit }}" {{ 'selected' if product == p.idproduit }}>{{ p.nomproduit }}</option>{% endfor %}
+  </select>
+  <span class="dim">{{ rows|length }} mouvement(s){{ ' (200 plus récents)' if rows|length == 200 }}</span>
+</form>
+<div class="card">
+  <div class="table-wrap"><table>
+    <thead><tr><th>N°</th><th>Date</th><th>Produit</th><th>Entrepôt</th><th>Type</th><th class="num">Quantité</th><th>Motif</th></tr></thead>
+    <tbody>
+    {% for m in rows %}
+      <tr>
+        <td class="dim">#{{ m.idmouvement }}</td><td>{{ m.datemouvement|date_fr }}</td>
+        <td><a class="cell-product" href="{{ url_for('produits.detail', product_id=m.idproduit) }}">{{ thumb(m.idproduit) }}<b>{{ m.nomproduit }}</b></a></td>
+        <td>{{ m.nomentrepot }}</td>
+        <td>{% if m.typemouvement == 'Entrée' %}<span class="badge b-ok">Entrée</span>{% else %}<span class="badge b-annulee">Sortie</span>{% endif %}</td>
+        <td class="num"><b style="color: {{ 'var(--green)' if m.typemouvement == 'Entrée' else 'var(--pink)' }}">{{ '+' if m.typemouvement == 'Entrée' else '−' }}{{ m.quantitemouvement }}</b></td>
+        <td class="muted">{{ m.motifmouvement or "—" }}</td>
+      </tr>
+    {% else %}<tr><td colspan="7" class="empty">Aucun mouvement.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

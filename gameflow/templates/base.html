@@ -1,0 +1,75 @@
+{% from "partials/macros.html" import icon %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GAMEFLOW{% endblock %} · GAMEFLOW</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/gameflow.css') }}">
+</head>
+<body>
+{% block body %}
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard.index') }}">
+      <img src="{{ url_for('static', filename='img/favicon.svg') }}" alt="" width="38" height="38">
+      <div>
+        <div class="brand-name">GAMEFLOW</div>
+        <div class="brand-sub">Gestion · Logistique</div>
+      </div>
+    </a>
+    {% set ep = request.endpoint or "" %}
+    <nav class="nav">
+      <a href="{{ url_for('dashboard.index') }}" class="{{ 'active' if ep.startswith('dashboard') }}">{{ icon('home') }} Tableau de bord</a>
+      <div class="nav-title">Ventes</div>
+      <a href="{{ url_for('commandes.index') }}" class="{{ 'active' if ep.startswith('commandes') }}">{{ icon('cart') }} Commandes</a>
+      <a href="{{ url_for('clients.index') }}" class="{{ 'active' if ep.startswith('clients') }}">{{ icon('users') }} Clients</a>
+      <div class="nav-title">Catalogue</div>
+      <a href="{{ url_for('produits.index') }}" class="{{ 'active' if ep.startswith('produits') and ep != 'produits.compatibility' }}">{{ icon('pad') }} Produits</a>
+      <a href="{{ url_for('produits.compatibility') }}" class="{{ 'active' if ep == 'produits.compatibility' }}">{{ icon('grid') }} Compatibilités</a>
+      <div class="nav-title">Logistique</div>
+      <a href="{{ url_for('stock.index') }}" class="{{ 'active' if ep.startswith('stock') }}">{{ icon('stack') }} Stock</a>
+      <a href="{{ url_for('logistique.deliveries') }}" class="{{ 'active' if ep == 'logistique.deliveries' }}">{{ icon('truck') }} Livraisons</a>
+      <a href="{{ url_for('logistique.supplies') }}" class="{{ 'active' if ep.startswith('logistique.suppl') and 'supplier' not in ep }}">{{ icon('box') }} Approvisionnements</a>
+      <a href="{{ url_for('logistique.suppliers') }}" class="{{ 'active' if 'supplier' in ep }}">{{ icon('factory') }} Fournisseurs</a>
+      <div class="nav-title">Base de données</div>
+      <a href="{{ url_for('requetes.index') }}" class="{{ 'active' if ep.startswith('requetes') }}">{{ icon('code') }} Requêtes SQL</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="user-chip">
+        <div class="avatar">{{ g.user.nomaffiche[:1] }}</div>
+        <div>
+          <div><b>{{ g.user.nomaffiche }}</b></div>
+          <div class="role">{{ 'Administrateur' if g.user.role == 'admin' else 'Lecture seule' }}</div>
+        </div>
+      </div>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn ghost sm" type="submit">Se déconnecter</button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="page-kicker">{% block kicker %}GAMEFLOW{% endblock %}</div>
+        <h1>{% block heading %}{% endblock %}</h1>
+      </div>
+      <div class="actions">{% block actions %}{% endblock %}</div>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flashes">
+        {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+<script src="{{ url_for('static', filename='js/gameflow.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import status %}
+{% block title %}{{ p.nomproduit }}{% endblock %}
+{% block kicker %}Produit n°{{ p.idproduit }} · {{ p.nomcategorie }}{% endblock %}
+{% block heading %}{{ p.nomproduit }}{% endblock %}
+{% block actions %}
+  <a class="btn ghost" href="{{ url_for('produits.index') }}">← Catalogue</a>
+  <a class="btn" href="{{ url_for('produits.edit', product_id=p.idproduit) }}">Modifier</a>
+  <form class="inline" method="post" action="{{ url_for('produits.delete', product_id=p.idproduit) }}"
+        data-confirm="Supprimer ce produit ? (refusé s'il a déjà été vendu ou stocké)">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn danger" type="submit">Supprimer</button>
+  </form>
+{% endblock %}
+{% block content %}
+<div class="grid g-12 mb">
+  <div class="card">
+    <div class="thumb lg {{ 'photo' if has_photo }}"><img src="{{ url_for('produits.image', product_id=p.idproduit) }}" alt="{{ p.nomproduit }}"></div>
+    <div class="mt">
+      {% for pl in platforms %}<span class="chip">{{ pl.nomplateforme }}</span>{% endfor %}
+    </div>
+  </div>
+  <div class="grid">
+    <div class="grid g-3">
+      <div class="card kpi hero"><div class="kpi-label">Prix de vente</div><div class="kpi-value">{{ p.prixvente|euro }}</div>
+        <div class="kpi-sub">{% if margin is not none %}marge ≈ {{ margin|euro }} / unité{% else %}prix catalogue actuel{% endif %}</div></div>
+      <div class="card kpi" style="--c: {{ 'var(--pink)' if total < p.stockminimum else 'var(--green)' }}">
+        <div class="kpi-label">Stock total</div><div class="kpi-value">{{ total }}</div>
+        <div class="kpi-sub">minimum {{ p.stockminimum }} {% if total < p.stockminimum %}· <span style="color:var(--pink)">à réapprovisionner</span>{% endif %}</div></div>
+      <div class="card kpi" style="--c: var(--orange)"><div class="kpi-label">Vendus</div><div class="kpi-value">{{ sales.qte }}</div>
+        <div class="kpi-sub">{{ sales.ca|euro }} de CA</div></div>
+    </div>
+    <div class="card">
+      <h2>Description</h2>
+      <p class="muted" style="margin-top:0">{{ p.descriptionproduit or "—" }}</p>
+      <dl class="kv"><dt>Catégorie</dt><dd>{{ p.nomcategorie }}</dd><dt>Poids</dt><dd>{{ p.poidsproduit }} kg</dd></dl>
+    </div>
+  </div>
+</div>
+<div class="grid g-2">
+  <div class="card">
+    <div class="card-head"><h2>Stock par entrepôt</h2><a class="btn ghost sm" href="{{ url_for('stock.movements', produit=p.idproduit) }}">Mouvements</a></div>
+    <div class="bars">
+      {% set mx = [stock|map(attribute='qte')|max, 1]|max %}
+      {% for s in stock %}
+      <div class="bar-row"><div>{{ s.nomentrepot }}<div class="dim" style="font-size:12px">{{ s.villeentrepot }}</div></div>
+        <div class="bar-track"><div class="bar-fill" style="width: {{ (s.qte / mx * 100)|round(1) }}%"></div></div>
+        <div class="num"><b>{{ s.qte }}</b> u.</div></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Approvisionnements</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>N°</th><th>Date</th><th>Fournisseur</th><th class="num">Reçu</th><th class="num">Prix d'achat</th></tr></thead>
+      <tbody>
+      {% for a in supplies %}
+        <tr data-href="{{ url_for('logistique.supply_detail', supply_id=a.idapprovisionnement) }}">
+          <td>#{{ a.idapprovisionnement }}</td><td>{{ a.dateapprovisionnement|date_fr }}</td><td>{{ a.nomfournisseur }}</td>
+          <td class="num">{{ a.quantiterecue }}/{{ a.quantitecommande }}</td><td class="num">{{ a.prixachatunitaire|euro }}</td>
+        </tr>
+      {% else %}<tr><td colspan="5" class="empty">Jamais réapprovisionné.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Erreur {{ code }}{% endblock %}
+{% block body %}
+<div class="login-box" style="min-height:100vh">
+  <div class="login-card" style="text-align:center">
+    <div class="brand-name" style="font-size:48px">{{ code }}</div>
+    <p class="muted">{{ message }}</p>
+    <a class="btn primary" href="{{ url_for('dashboard.index') }}">Retour au tableau de bord</a>
+  </div>
+</div>
+{% endblock %}

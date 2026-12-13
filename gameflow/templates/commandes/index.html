@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import status %}
+{% block title %}Commandes{% endblock %}
+{% block kicker %}Ventes · tables COMMANDE et LIGNE_COMMANDE{% endblock %}
+{% block heading %}Commandes{% endblock %}
+{% block actions %}<a class="btn primary" href="{{ url_for('commandes.create') }}">+ Nouvelle commande</a>{% endblock %}
+{% block content %}
+<div class="tabs">
+  <a class="tab {{ 'active' if not status }}" href="{{ url_for('commandes.index', q=q) }}">Toutes<span class="n">{{ counts.values()|sum }}</span></a>
+  {% for s in statuses %}
+  <a class="tab {{ 'active' if status == s }}" href="{{ url_for('commandes.index', statut=s, q=q) }}">{{ s }}<span class="n">{{ counts.get(s, 0) }}</span></a>
+  {% endfor %}
+</div>
+<form class="filters" method="get">
+  {% if status %}<input type="hidden" name="statut" value="{{ status }}">{% endif %}
+  <div class="search"><input name="q" value="{{ q }}" placeholder="N° de commande ou client…"></div>
+  <button class="btn" type="submit">Rechercher</button>
+  <span class="dim">{{ orders|length }} commande(s)</span>
+</form>
+<div class="card">
+  <div class="table-wrap"><table>
+    <thead><tr><th>N°</th><th>Date</th><th>Client</th><th>Statut</th><th class="num">Lignes</th><th class="num">Total</th></tr></thead>
+    <tbody>
+    {% for o in orders %}
+      <tr data-href="{{ url_for('commandes.detail', order_id=o.idcommande) }}">
+        <td><b>#{{ o.idcommande }}</b></td><td>{{ o.datecommande|date_fr }}</td>
+        <td>{{ o.prenomclient }} {{ o.nomclient }}</td><td>{{ status(o.statutcommande) }}</td>
+        <td class="num">{{ o.nb_lignes }}</td><td class="num"><b>{{ o.total|euro }}</b></td>
+      </tr>
+    {% else %}<tr><td colspan="6" class="empty">Aucune commande.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

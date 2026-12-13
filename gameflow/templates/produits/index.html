@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Catalogue{% endblock %}
+{% block kicker %}Catalogue · tables PRODUIT, CATEGORIE, COMPATIBLE{% endblock %}
+{% block heading %}Produits{% endblock %}
+{% block actions %}<a class="btn primary" href="{{ url_for('produits.create') }}">+ Nouveau produit</a>{% endblock %}
+{% block content %}
+<div class="tabs">
+  <a class="tab {{ 'active' if not cat }}" href="{{ url_for('produits.index', plateforme=plat, q=q, tri=sort) }}">Tout</a>
+  {% for c in categories %}
+  <a class="tab {{ 'active' if cat == c.idcategorie }}" href="{{ url_for('produits.index', categorie=c.idcategorie, plateforme=plat, q=q, tri=sort) }}">{{ c.nomcategorie }}</a>
+  {% endfor %}
+</div>
+<form class="filters" method="get">
+  {% if cat %}<input type="hidden" name="categorie" value="{{ cat }}">{% endif %}
+  <div class="search"><input name="q" value="{{ q }}" placeholder="Rechercher un produit…"></div>
+  <select name="plateforme" onchange="this.form.submit()">
+    <option value="">Toutes les plateformes</option>
+    {% for p in platforms %}<option value="{{ p.idplateforme }}" {{ 'selected' if plat == p.idplateforme }}>{{ p.nomplateforme }}</option>{% endfor %}
+  </select>
+  <select name="tri" onchange="this.form.submit()">
+    <option value="nom" {{ 'selected' if sort == 'nom' }}>Tri : nom</option>
+    <option value="prix_desc" {{ 'selected' if sort == 'prix_desc' }}>Prix décroissant</option>
+    <option value="prix_asc" {{ 'selected' if sort == 'prix_asc' }}>Prix croissant</option>
+    <option value="stock" {{ 'selected' if sort == 'stock' }}>Stock le plus bas</option>
+  </select>
+  <button class="btn" type="submit">Filtrer</button>
+  <span class="dim">{{ products|length }} produit(s)</span>
+</form>
+<div class="products">
+  {% for p in products %}
+  <a class="product" href="{{ url_for('produits.detail', product_id=p.idproduit) }}" style="--i: {{ loop.index0 }}">
+    <div class="thumb {{ 'photo' if p.has_photo }}"><img src="{{ url_for('produits.image', product_id=p.idproduit) }}" alt="" loading="lazy"></div>
+    <div class="dim" style="font-size:12px">{{ p.nomcategorie }}</div>
+    <div class="product-name">{{ p.nomproduit }}</div>
+    <div class="product-meta">
+      <span class="price">{{ p.prixvente|euro }}</span>
+      <span class="stock-pill {{ 'low' if p.stock_total < p.stockminimum }}">{{ p.stock_total }} en stock</span>
+    </div>
+    <div class="dim" style="font-size:12px">{{ p.plateformes or "—" }}</div>
+  </a>
+  {% else %}
+  <div class="empty">Aucun produit ne correspond.</div>
+  {% endfor %}
+</div>
+{% endblock %}

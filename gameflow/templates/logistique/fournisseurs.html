@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Fournisseurs{% endblock %}
+{% block kicker %}Logistique · table FOURNISSEUR{% endblock %}
+{% block heading %}Fournisseurs{% endblock %}
+{% block actions %}<a class="btn primary" href="{{ url_for('logistique.supplier_form') }}">+ Nouveau fournisseur</a>{% endblock %}
+{% block content %}
+<div class="grid g-3">
+  {% for f in rows %}
+  <div class="card">
+    <div class="detail-head mb">
+      <div class="avatar" style="width:52px;height:52px;border-radius:14px">{{ f.nomfournisseur[:2]|upper }}</div>
+      <div><h2 style="margin:0">{{ f.nomfournisseur }}</h2><div class="dim">Fournisseur n°{{ f.idfournisseur }}</div></div>
+    </div>
+    <dl class="kv">
+      <dt>Email</dt><dd>{{ f.emailfournisseur or "—" }}</dd>
+      <dt>Téléphone</dt><dd class="mono">{{ f.telephonefournisseur or "—" }}</dd>
+      <dt>Adresse</dt><dd>{{ f.adressefournisseur or "—" }}</dd>
+      <dt>Approvisionnements</dt><dd>{{ f.nb_appro }}</dd>
+      <dt>Marchandise reçue</dt><dd style="color:var(--yellow)">{{ f.montant_recu|euro }}</dd>
+    </dl>
+    <div class="actions mt">
+      <a class="btn sm" href="{{ url_for('logistique.supplier_form', supplier_id=f.idfournisseur) }}">Modifier</a>
+      <a class="btn ghost sm" href="{{ url_for('logistique.supply_create', fournisseur=f.idfournisseur) }}">Commander</a>
+      <form class="inline" method="post" action="{{ url_for('logistique.supplier_delete', supplier_id=f.idfournisseur) }}" data-confirm="Supprimer ce fournisseur ?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn danger sm" type="submit">Supprimer</button></form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

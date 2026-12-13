@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Nouvel approvisionnement{% endblock %}
+{% block kicker %}Logistique{% endblock %}
+{% block heading %}Nouvel approvisionnement{% endblock %}
+{% block actions %}<a class="btn ghost" href="{{ url_for('logistique.supplies') }}">Annuler</a>{% endblock %}
+{% block content %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="grid g-21">
+    <div class="card">
+      <div class="card-head"><h2>Produits commandés</h2><button class="btn sm" type="button" id="add-line">+ Ajouter un produit</button></div>
+      <div data-lines data-price-key="cost"></div>
+      <div class="total-line"><span class="muted">Total d'achat</span><b id="live-total">0,00 €</b></div>
+    </div>
+    <div class="card" style="align-self:start">
+      <h2>Approvisionnement</h2>
+      <div class="field"><label>Fournisseur *</label><select name="idFournisseur" required>
+        {% for s in suppliers %}<option value="{{ s.idfournisseur }}" {{ 'selected' if request.args.get('fournisseur') == s.idfournisseur|string }}>{{ s.nomfournisseur }}</option>{% endfor %}</select></div>
+      <div class="field"><label>Date *</label><input type="date" name="date" value="{{ default_date }}" required></div>
+      <button class="btn primary" type="submit" style="width:100%">Créer (statut « En cours »)</button>
+      <p class="dim" style="font-size:12px">Le prix d'achat proposé est indicatif (70 % du prix de vente) et reste modifiable.</p>
+    </div>
+  </div>
+</form>
+<template id="line-template">
+  <div class="line form-grid" style="grid-template-columns: 2.4fr .7fr 1fr .9fr auto; align-items:end; margin-bottom:10px">
+    <div><label>Produit</label><select name="idProduit" required><option value="">Choisir…</option>
+      {% for p in products %}<option value="{{ p.idproduit }}" data-cost="{{ (p.prixvente|float * 0.7)|round(2) }}">{{ p.nomproduit }}</option>{% endfor %}
+    </select></div>
+    <div><label>Qté</label><input name="quantite" type="number" min="1" value="10" required></div>
+    <div><label>Prix d'achat €</label><input name="prix" inputmode="decimal" required></div>
+    <div><label>Montant</label><div class="line-total" style="padding:10px 0;font-weight:800">0,00 €</div></div>
+    <div><button class="btn danger sm remove-line" type="button" title="Retirer">✕</button></div>
+  </div>
+</template>
+{% endblock %}

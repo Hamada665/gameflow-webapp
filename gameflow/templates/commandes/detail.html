@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import status, thumb %}
+{% block title %}Commande #{{ o.idcommande }}{% endblock %}
+{% block kicker %}Commande · facture{% endblock %}
+{% block heading %}Commande n°{{ o.idcommande }}{% endblock %}
+{% block actions %}
+  <a class="btn ghost" href="{{ url_for('commandes.index') }}">← Commandes</a>
+  {% if o.statutcommande in ("En préparation", "Précommande") %}
+  <form class="inline" method="post" action="{{ url_for('commandes.cancel', order_id=o.idcommande) }}" data-confirm="Annuler cette commande ?">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn danger" type="submit">Annuler la commande</button>
+  </form>
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% set steps = ["Commandée", "Expédiée", "Livrée"] %}
+{% set reached = 3 if o.statutcommande == "Livrée" else (2 if o.statutcommande == "Expédiée" else 1) %}
+<div class="grid g-21">
+  <div class="card">
+    <div class="detail-head mb">
+      <div class="big-id">#{{ o.idcommande }}</div>
+      <div>
+        <div>{{ status(o.statutcommande) }}</div>
+        <h2 style="margin:6px 0 0"><a href="{{ url_for('clients.detail', client_id=o.idclient) }}">{{ o.prenomclient }} {{ o.nomclient }}</a></h2>
+        <div class="dim">passée le {{ o.datecommande|date_fr }} · {{ o.emailclient }}</div>
+      </div>
+    </div>
+    {% if o.statutcommande != "Annulée" %}
+    <div class="timeline mb">
+      {% for s in steps %}<div class="step {{ 'done' if loop.index <= reached }}">{{ s }}</div>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="table-wrap"><table>
+      <thead><tr><th>Produit</th><th class="num">Quantité</th><th class="num">Prix unitaire</th><th class="num">Montant</th></tr></thead>
+      <tbody>
+      {% for l in lines %}
+        <tr data-href="{{ url_for('produits.detail', product_id=l.idproduit) }}">
+          <td><div class="cell-product">{{ thumb(l.idproduit) }}<b>{{ l.nomproduit }}</b></div></td>
+          <td class="num">{{ l.quantitecommande }}</td><td class="num">{{ l.prixventeunitaire|euro }}</td>
+          <td class="num"><b>{{ l.montantligne|euro }}</b></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <div class="total-line"><span class="muted">Total de la commande</span><b>{{ total|euro }}</b></div>
+  </div>
+
+  <div class="grid" style="align-content:start">
+    <div class="card">
+      <h2>Livraison</h2>
+      {% if delivery %}
+      <dl class="kv">
+        <dt>N° livraison</dt><dd>#{{ delivery.idlivraison }}</dd>
+        <dt>Statut</dt><dd>{{ status(delivery.statutlivraison) }}</dd>
+        <dt>Expédiée le</dt><dd>{{ delivery.dateexpedition|date_fr }}</dd>
+        <dt>Prévue le</dt><dd>{{ delivery.dateprevue|date_fr }}</dd>
+        <dt>Livrée le</dt><dd>{{ delivery.dateeffective|date_fr }}
+          {% if delivery.dateeffective and delivery.dateeffective > delivery.dateprevue %}<span class="badge b-retard">retard</span>{% endif %}
+          {% if not delivery.dateeffective and delivery.dateprevue < today %}<span class="badge b-retard">en retard</span>{% endif %}</dd>
+      </dl>
+      {% if o.statutcommande == "Expédiée" %}
+      <hr class="sep">
+      <form method="post" action="{{ url_for('commandes.deliver', order_id=o.idcommande) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field"><label>Date de livraison effective</label><input type="date" name="date" value="{{ today.isoformat() }}"></div>
+        <button class="btn primary" type="submit">Confirmer la livraison</button>
+      </form>
+      {% endif %}
+      {% elif o.statutcommande in ("En préparation", "Précommande") %}
+      <p class="muted" style="margin-top:0">Pas encore de livraison (cardinalité 0,1). Choisissez l'entrepôt d'expédition :
+        le stock sera débité et la livraison créée automatiquement.</p>
+      <form method="post" action="{{ url_for('commandes.ship', order_id=o.idcommande) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field"><label>Entrepôt</label>
+          <select name="idEntrepot">
+            {% for w in warehouses %}<option value="{{ w.identrepot }}" {{ 'disabled' if not w.ok }}>{{ w.nomentrepot }} ({{ w.villeentrepot }}) — {{ 'stock suffisant' if w.ok else 'stock insuffisant' }}</option>{% endfor %}
+          </select></div>
+        <div class="field"><label>Date d'expédition</label><input type="date" name="date" value="{{ today.isoformat() }}"></div>
+        <button class="btn primary" type="submit" {{ 'disabled' if not (warehouses|selectattr('ok')|list) }}>Expédier la commande</button>
+      </form>
+      {% else %}
+      <p class="muted">Commande annulée : aucune livraison.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

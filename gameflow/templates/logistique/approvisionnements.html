@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import status %}
+{% block title %}Approvisionnements{% endblock %}
+{% block kicker %}Logistique · tables APPROVISIONNEMENT et LIGNE_APPROVISIONNEMENT{% endblock %}
+{% block heading %}Approvisionnements{% endblock %}
+{% block actions %}<a class="btn primary" href="{{ url_for('logistique.supply_create') }}">+ Nouvel approvisionnement</a>{% endblock %}
+{% block content %}
+<div class="tabs">
+  {% for s in ["", "En cours", "Partiellement reçu", "Reçu"] %}
+  <a class="tab {{ 'active' if status == s }}" href="{{ url_for('logistique.supplies', statut=s) if s else url_for('logistique.supplies') }}">{{ s or "Tous" }}</a>
+  {% endfor %}
+</div>
+<div class="card">
+  <div class="table-wrap"><table>
+    <thead><tr><th>N°</th><th>Date</th><th>Fournisseur</th><th>Statut</th><th class="num">Lignes</th><th>Réception</th><th class="num">Montant</th></tr></thead>
+    <tbody>
+    {% for a in rows %}
+      {% set pct = (a.qte_recue / a.qte_cmd * 100) if a.qte_cmd else 0 %}
+      <tr data-href="{{ url_for('logistique.supply_detail', supply_id=a.idapprovisionnement) }}">
+        <td><b>#{{ a.idapprovisionnement }}</b></td><td>{{ a.dateapprovisionnement|date_fr }}</td><td>{{ a.nomfournisseur }}</td>
+        <td>{{ status(a.statutapprovisionnement) }}</td><td class="num">{{ a.nb_lignes }}</td>
+        <td style="min-width:160px"><div class="bar-track"><div class="bar-fill" style="width: {{ pct|round(1) }}%"></div></div>
+          <div class="dim" style="font-size:12px">{{ a.qte_recue }}/{{ a.qte_cmd }} unités</div></td>
+        <td class="num"><b>{{ a.montant|euro }}</b></td>
+      </tr>
+    {% else %}<tr><td colspan="7" class="empty">Aucun approvisionnement.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

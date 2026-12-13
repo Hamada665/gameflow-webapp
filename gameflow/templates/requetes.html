@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Requêtes SQL{% endblock %}
+{% block kicker %}Étape 8 · exécution en direct sur la base{% endblock %}
+{% block heading %}Requêtes SQL{% endblock %}
+{% block content %}
+<div class="grid" style="grid-template-columns: 280px 1fr">
+  <div class="card" style="align-self:start">
+    <h2>Requêtes du rapport</h2>
+    <nav class="query-list">
+      {% for q in queries %}
+      <a class="{{ 'active' if current and current[0] == q[0] }}" href="{{ url_for('requetes.show', code=q[0]) }}"><span class="code">{{ q[0] }}</span>{{ q[1] }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+  <div class="grid" style="align-content:start">
+    {% if current %}
+    <div class="card">
+      <div class="card-head"><div><div class="page-kicker">{{ current[0] }} · {{ current[2] }}</div><h2 style="margin-top:4px">{{ current[1] }}</h2></div>
+        <span class="badge b-ok">{{ rows|length }} ligne(s)</span></div>
+      <pre class="sql">{{ current[3] }}</pre>
+    </div>
+    <div class="card">
+      <h2>Résultat</h2>
+      <div class="table-wrap" style="max-height:520px;overflow:auto"><table>
+        <thead><tr>{% for c in columns %}<th>{{ c|colname }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for r in rows %}
+          <tr>{% for c in columns %}{% set v = r[c] %}
+            <td class="{{ 'num' if v is number }}">{% if c.startswith('prix') or c in ('montantligne', 'chiffreaffaires') %}{{ v|euro }}{% elif c.startswith('date') %}{{ v|date_fr }}{% else %}{{ v if v is not none else '—' }}{% endif %}</td>
+          {% endfor %}</tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+    </div>
+    {% else %}
+    <div class="card">
+      <h2>Le SQL du rapport, sur les vraies données</h2>
+      <p class="muted">Cette page exécute en direct les requêtes de sélection de l'étape 8 sur la base PostgreSQL de l'application,
+        qui reprend exactement les 14 tables, les 13 relations et les 511 enregistrements de la base Access.</p>
+      <p class="muted">Seules deux adaptations de syntaxe ont été nécessaires : les dates s'écrivent '2026-11-01' au lieu de #11/01/2026#,
+        et la moyenne de R20 est arrondie avec ROUND.</p>
+      <a class="btn primary" href="{{ url_for('requetes.show', code='R15') }}">Commencer par R15 →</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

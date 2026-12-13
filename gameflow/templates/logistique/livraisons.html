@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import status %}
+{% block title %}Livraisons{% endblock %}
+{% block kicker %}Logistique · table LIVRAISON{% endblock %}
+{% block heading %}Livraisons{% endblock %}
+{% block actions %}<a class="btn ghost" href="{{ url_for('requetes.show', code='R13') }}">Requête R13</a>{% endblock %}
+{% block content %}
+<div class="grid g-4 mb">
+  <div class="card kpi hero"><div class="kpi-label">Livraisons</div><div class="kpi-value">{{ stats.total }}</div><div class="kpi-sub">une par commande expédiée (0,1)</div></div>
+  <div class="card kpi" style="--c: var(--blue)"><div class="kpi-label">En cours</div><div class="kpi-value">{{ stats.en_cours }}</div><div class="kpi-sub">sans date effective</div></div>
+  <div class="card kpi" style="--c: var(--green)"><div class="kpi-label">À l'heure</div><div class="kpi-value">{{ stats.a_l_heure }}</div>
+    <div class="kpi-sub">{{ ((stats.a_l_heure / (stats.total - stats.en_cours) * 100) if stats.total > stats.en_cours else 0)|round|int }} % des livraisons terminées</div></div>
+  <div class="card kpi" style="--c: var(--pink)"><div class="kpi-label">En retard</div><div class="kpi-value" style="color:var(--pink)">{{ stats.retard }}</div><div class="kpi-sub">livrées ou attendues après la date prévue</div></div>
+</div>
+<div class="tabs">
+  <a class="tab {{ 'active' if not view }}" href="{{ url_for('logistique.deliveries') }}">Toutes</a>
+  <a class="tab {{ 'active' if view == 'en_cours' }}" href="{{ url_for('logistique.deliveries', vue='en_cours') }}">En cours</a>
+  <a class="tab {{ 'active' if view == 'retard' }}" href="{{ url_for('logistique.deliveries', vue='retard') }}">En retard</a>
+</div>
+<div class="card">
+  <div class="table-wrap"><table>
+    <thead><tr><th>N°</th><th>Commande</th><th>Client</th><th>Expédiée</th><th>Prévue</th><th>Effective</th><th>Statut</th><th class="num">Retard</th></tr></thead>
+    <tbody>
+    {% for l in rows %}
+      <tr data-href="{{ url_for('commandes.detail', order_id=l.idcommande) }}">
+        <td class="dim">#{{ l.idlivraison }}</td><td><b>#{{ l.idcommande }}</b></td><td>{{ l.prenomclient }} {{ l.nomclient }}</td>
+        <td>{{ l.dateexpedition|date_fr }}</td><td>{{ l.dateprevue|date_fr }}</td><td>{{ l.dateeffective|date_fr }}</td>
+        <td>{{ status(l.statutlivraison) }}</td>
+        <td class="num">{% if l.retard > 0 %}<span class="badge b-retard">+{{ l.retard }} j</span>{% else %}<span class="dim">—</span>{% endif %}</td>
+      </tr>
+    {% else %}<tr><td colspan="8" class="empty">Aucune livraison.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

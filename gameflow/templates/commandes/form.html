@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Nouvelle commande{% endblock %}
+{% block kicker %}Ventes{% endblock %}
+{% block heading %}Nouvelle commande{% endblock %}
+{% block actions %}<a class="btn ghost" href="{{ url_for('commandes.index') }}">Annuler</a>{% endblock %}
+{% block content %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="grid g-21">
+    <div class="card">
+      <div class="card-head"><h2>Lignes de commande</h2><button class="btn sm" type="button" id="add-line">+ Ajouter un produit</button></div>
+      <div data-lines data-price-key="price"></div>
+      <div class="total-line"><span class="muted">Total</span><b id="live-total">0,00 €</b></div>
+    </div>
+    <div class="card" style="align-self:start">
+      <h2>Commande</h2>
+      <div class="field"><label>Client *</label>
+        <select name="idClient" required>
+          <option value="">Choisir un client…</option>
+          {% for c in clients %}<option value="{{ c.idclient }}" {{ 'selected' if preset_client == c.idclient or request.form.get('idClient') == c.idclient|string }}>{{ c.nomclient }} {{ c.prenomclient }}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label>Date *</label><input type="date" name="dateCommande" value="{{ request.form.get('dateCommande', default_date) }}" required></div>
+      <div class="field"><label>Statut</label>
+        <select name="statutCommande">
+          <option>En préparation</option><option>Précommande</option>
+        </select></div>
+      <button class="btn primary" type="submit" style="width:100%">Enregistrer la commande</button>
+      <p class="dim" style="font-size:12px">Le prix est repris du catalogue et reste modifiable : il est conservé dans la ligne (prixVenteUnitaire), indépendamment des futurs changements du prix catalogue.</p>
+    </div>
+  </div>
+</form>
+<template id="line-template">
+  <div class="line form-grid" style="grid-template-columns: 2.4fr .7fr 1fr .9fr auto; align-items:end; margin-bottom:10px">
+    <div><label>Produit</label>
+      <select name="idProduit" required>
+        <option value="">Choisir…</option>
+        {% for p in products %}<option value="{{ p.idproduit }}" data-price="{{ p.prixvente }}" data-stock="{{ p.stock }}">{{ p.nomproduit }}</option>{% endfor %}
+      </select><div class="line-info dim" style="font-size:12px;height:16px"></div></div>
+    <div><label>Qté</label><input name="quantite" type="number" min="1" value="1" required><div style="height:16px"></div></div>
+    <div><label>Prix unitaire €</label><input name="prix" inputmode="decimal" required><div style="height:16px"></div></div>
+    <div><label>Montant</label><div class="line-total" style="padding:10px 0;font-weight:800">0,00 €</div><div style="height:16px"></div></div>
+    <div><button class="btn danger sm remove-line" type="button" title="Retirer">✕</button><div style="height:22px"></div></div>
+  </div>
+</template>
+{% endblock %}

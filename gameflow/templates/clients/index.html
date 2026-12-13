@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Clients{% endblock %}
+{% block kicker %}Ventes · table CLIENT{% endblock %}
+{% block heading %}Clients{% endblock %}
+{% block actions %}<a class="btn primary" href="{{ url_for('clients.create') }}">+ Nouveau client</a>{% endblock %}
+{% block content %}
+<form class="filters" method="get">
+  <div class="search"><input name="q" value="{{ q }}" placeholder="Nom, prénom ou email…"></div>
+  <button class="btn" type="submit">Rechercher</button>
+  {% if q %}<a class="btn ghost" href="{{ url_for('clients.index') }}">Effacer</a>{% endif %}
+  <span class="dim">{{ clients|length }} client(s)</span>
+</form>
+<div class="card">
+  <div class="table-wrap"><table>
+    <thead><tr><th>Client</th><th>Email</th><th>Téléphone</th><th>Ville</th><th class="num">Commandes</th><th class="num">Total dépensé</th></tr></thead>
+    <tbody>
+    {% for c in clients %}
+      <tr data-href="{{ url_for('clients.detail', client_id=c.idclient) }}">
+        <td class="cell-product"><div class="avatar">{{ c.prenomclient[:1] }}{{ c.nomclient[:1] }}</div><b>{{ c.prenomclient }} {{ c.nomclient }}</b></td>
+        <td class="muted">{{ c.emailclient }}</td>
+        <td class="mono">{{ c.telephoneclient or "—" }}</td>
+        <td>{{ (c.adresseclient or "").split(" ")[-1] if c.adresseclient else "—" }}</td>
+        <td class="num">{{ c.nb_commandes }}</td>
+        <td class="num"><b>{{ c.total|euro }}</b></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="empty">Aucun client trouvé.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

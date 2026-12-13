@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import status, thumb %}
+{% block title %}Approvisionnement #{{ a.idapprovisionnement }}{% endblock %}
+{% block kicker %}Approvisionnement · {{ a.nomfournisseur }}{% endblock %}
+{% block heading %}Approvisionnement n°{{ a.idapprovisionnement }}{% endblock %}
+{% block actions %}<a class="btn ghost" href="{{ url_for('logistique.supplies') }}">← Approvisionnements</a>{% endblock %}
+{% block content %}
+<form method="post" action="{{ url_for('logistique.supply_receive', supply_id=a.idapprovisionnement) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="grid g-21">
+  <div class="card">
+    <div class="detail-head mb">
+      <div class="big-id">#{{ a.idapprovisionnement }}</div>
+      <div>{{ status(a.statutapprovisionnement) }}
+        <h2 style="margin:6px 0 0">{{ a.nomfournisseur }}</h2>
+        <div class="dim">commandé le {{ a.dateapprovisionnement|date_fr }} · {{ a.emailfournisseur or "" }}</div></div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Produit</th><th class="num">Commandé</th><th class="num">Reçu</th><th class="num">Prix d'achat</th><th class="num">Montant</th>
+        {% if a.statutapprovisionnement != "Reçu" %}<th class="num">À réceptionner</th>{% endif %}</tr></thead>
+      <tbody>
+      {% for l in lines %}
+        {% set left = l.quantitecommande - l.quantiterecue %}
+        <tr>
+          <td><a class="cell-product" href="{{ url_for('produits.detail', product_id=l.idproduit) }}">{{ thumb(l.idproduit) }}<div><b>{{ l.nomproduit }}</b>
+            <div class="dim" style="font-size:12px">vendu {{ l.prixvente|euro }}</div></div></a></td>
+          <td class="num">{{ l.quantitecommande }}</td>
+          <td class="num"><b style="color: {{ 'var(--green)' if left == 0 else 'var(--yellow)' }}">{{ l.quantiterecue }}</b></td>
+          <td class="num">{{ l.prixachatunitaire|euro }}</td><td class="num">{{ l.montant|euro }}</td>
+          {% if a.statutapprovisionnement != "Reçu" %}
+          <td class="num" style="width:120px">{% if left > 0 %}<input type="number" name="recu_{{ l.idproduit }}" min="0" max="{{ left }}" value="{{ left }}">{% else %}<span class="badge b-recu">complet</span>{% endif %}</td>
+          {% endif %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <div class="total-line"><span class="muted">Montant total</span><b>{{ total|euro }}</b></div>
+  </div>
+  <div class="card" style="align-self:start">
+    {% if a.statutapprovisionnement != "Reçu" %}
+    <h2>Réceptionner la marchandise</h2>
+    <p class="dim" style="font-size:13px;margin-top:0">Les quantités reçues entrent dans le stock de l'entrepôt choisi (mouvements « Entrée »). Une réception partielle passe le statut à « Partiellement reçu ».</p>
+    <div class="field"><label>Entrepôt de réception</label><select name="idEntrepot">
+      {% for w in warehouses %}<option value="{{ w.identrepot }}">{{ w.nomentrepot }} ({{ w.villeentrepot }})</option>{% endfor %}</select></div>
+    <div class="field"><label>Date de réception</label><input type="date" name="date" value="{{ default_date }}"></div>
+    <button class="btn primary" type="submit" style="width:100%">Valider la réception</button>
+    {% else %}
+    <h2>Réception terminée</h2>
+    <p class="muted">Toutes les quantités commandées ont été reçues et ajoutées au stock.</p>
+    {% endif %}
+  </div>
+</div>
+</form>
+{% endblock %}

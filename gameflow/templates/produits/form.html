@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block kicker %}Catalogue{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block actions %}<a class="btn ghost" href="{{ url_for('produits.detail', product_id=product_id) if product_id else url_for('produits.index') }}">Annuler</a>{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="grid g-21">
+    <div class="card">
+      <div class="form-grid">
+        <div class="field full"><label>Nom du produit *</label><input name="nomProduit" value="{{ val(p, 'nomProduit') }}" required maxlength="100"></div>
+        <div class="field full"><label>Description</label><textarea name="descriptionProduit">{{ val(p, 'descriptionProduit') }}</textarea></div>
+        <div class="field"><label>Catégorie *</label>
+          <select name="idCategorie" required>
+            {% for c in categories %}<option value="{{ c.idcategorie }}" {{ 'selected' if val(p, 'idCategorie')|string == c.idcategorie|string }}>{{ c.nomcategorie }}</option>{% endfor %}
+          </select></div>
+        <div class="field"><label>Prix de vente (€) *</label><input name="prixVente" value="{{ val(p, 'prixVente') }}" required inputmode="decimal" placeholder="79.99"></div>
+        <div class="field"><label>Poids (kg)</label><input name="poidsProduit" value="{{ val(p, 'poidsProduit') }}" inputmode="decimal"></div>
+        <div class="field"><label>Stock minimum</label><input name="stockMinimum" type="number" min="0" value="{{ val(p, 'stockMinimum', 0) }}"></div>
+        <div class="field full"><label>Plateformes compatibles * (au moins une)</label>
+          <div class="checks">
+            {% for pl in platforms %}
+            <label class="check"><input type="checkbox" name="plateformes" value="{{ pl.idplateforme }}" {{ 'checked' if pl.idplateforme in selected }}> {{ pl.nomplateforme }}</label>
+            {% endfor %}
+          </div></div>
+      </div>
+      <button class="btn primary" type="submit">Enregistrer</button>
+    </div>
+    <div class="card">
+      <h2>Image du produit</h2>
+      {% if product_id %}
+      <div class="thumb lg {{ 'photo' if has_photo }} mb"><img src="{{ url_for('produits.image', product_id=product_id) }}" alt=""></div>
+      {% endif %}
+      <p class="muted" style="font-size:13px">Par défaut, chaque produit reçoit une image pixel art générée à partir de sa catégorie et de sa marque.
+        Vous pouvez la remplacer par une vraie photo (PNG, JPEG, WEBP, 3 Mo max).</p>
+      <div class="field"><input type="file" name="photo" accept="image/png,image/jpeg,image/webp,image/gif"></div>
+      {% if has_photo %}<label class="check"><input type="checkbox" name="supprimer_photo" value="1"> Revenir à l'image pixel art</label>{% endif %}
+    </div>
+  </div>
+</form>
+{% endblock %}

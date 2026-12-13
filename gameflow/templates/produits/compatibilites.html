@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import thumb %}
+{% block title %}Compatibilités{% endblock %}
+{% block kicker %}Association Compatible · table COMPATIBLE{% endblock %}
+{% block heading %}Compatibilités jeux & consoles{% endblock %}
+{% block actions %}<a class="btn ghost" href="{{ url_for('requetes.show', code='R16') }}">Requête R16</a>{% endblock %}
+{% block content %}
+<div class="tabs">
+  <a class="tab {{ 'active' if cat == 0 }}" href="{{ url_for('produits.compatibility', categorie=0) }}">Tous</a>
+  {% for c in categories %}
+  <a class="tab {{ 'active' if cat == c.idcategorie }}" href="{{ url_for('produits.compatibility', categorie=c.idcategorie) }}">{{ c.nomcategorie }}</a>
+  {% endfor %}
+</div>
+<div class="card">
+  <div class="table-wrap"><table class="matrix">
+    <thead><tr><th>Produit</th>
+      {% for pl in platforms %}<th>{{ pl.nomplateforme }}<div class="dim" style="font-family:var(--font);text-transform:none">{{ counts[pl.idplateforme] }}</div></th>{% endfor %}
+    </tr></thead>
+    <tbody>
+    {% for p in products %}
+      <tr data-href="{{ url_for('produits.detail', product_id=p.idproduit) }}">
+        <td><div class="cell-product">{{ thumb(p.idproduit) }}<b>{{ p.nomproduit }}</b></div></td>
+        {% for pl in platforms %}<td><div class="dot {{ 'on' if pl.idplateforme in p.plats }}" style="animation-delay: {{ loop.index0 * 40 }}ms"></div></td>{% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p class="dim mt" style="font-size:13px">Chaque case allumée est une ligne de la table de liaison COMPATIBLE (clé primaire composée idProduit + idPlateforme).
+    Les exclusivités apparaissent d'un coup d'œil.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import status, thumb, mosaic %}
+{% block title %}Tableau de bord{% endblock %}
+{% block kicker %}Vue d'ensemble · {{ today|date_fr }}{% endblock %}
+{% block heading %}Tableau de bord{% endblock %}
+{% block actions %}
+  <a class="btn ghost" href="{{ url_for('stock.index', alertes=1) }}">Alertes stock</a>
+  <a class="btn primary" href="{{ url_for('commandes.create') }}">+ Nouvelle commande</a>
+{% endblock %}
+{% block content %}
+{{ mosaic(56) }}
+
+<div class="grid g-4 mb">
+  <div class="card kpi hero pixel-corners">
+    <div class="kpi-label">Chiffre d'affaires</div>
+    <div class="kpi-value">{{ kpi.ca|euro }}</div>
+    <div class="kpi-sub">hors commandes annulées</div>
+  </div>
+  <div class="card kpi" style="--c: var(--pink)">
+    <div class="kpi-label">Commandes</div>
+    <div class="kpi-value">{{ kpi.nb_commandes }}</div>
+    <div class="kpi-sub">{{ kpi.en_cours }} en cours · panier moyen {{ kpi.panier|euro }}</div>
+  </div>
+  <div class="card kpi" style="--c: var(--orange)">
+    <div class="kpi-label">Clients · Produits</div>
+    <div class="kpi-value">{{ kpi.nb_clients }} · {{ kpi.nb_produits }}</div>
+    <div class="kpi-sub">dans la base GAMEFLOW</div>
+  </div>
+  <div class="card kpi" style="--c: var(--yellow)">
+    <div class="kpi-label">Unités en stock</div>
+    <div class="kpi-value">{{ kpi.unites_stock }}</div>
+    <div class="kpi-sub">{{ alerts|length }} produit(s) sous le minimum</div>
+  </div>
+</div>
+
+<div class="grid g-21 mb">
+  <div class="card">
+    <div class="card-head"><h2>Chiffre d'affaires par catégorie</h2><a class="btn ghost sm" href="{{ url_for('requetes.show', code='R18') }}">Requête R18</a></div>
+    <div class="bars">
+      {% for r in by_category %}
+      <div class="bar-row">
+        <div>{{ r.nomcategorie }}</div>
+        <div class="bar-track"><div class="bar-fill" style="width: {{ (r.ca / max_cat * 100)|round(1) }}%; animation-delay: {{ loop.index0 * 80 }}ms"></div></div>
+        <div class="num"><b>{{ r.ca|euro }}</b> <span class="dim">· {{ r.nb_lignes }}</span></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Ventes par mois</h2></div>
+    <div class="cols">
+      {% for m in by_month %}
+      <div class="col">
+        <b>{{ (m.ca / 1000)|round(1) }} k€</b>
+        <div class="col-bar" style="height: {{ (m.ca / max_month * 100)|round(1) }}%; animation-delay: {{ loop.index0 * 100 }}ms"></div>
+        <small>{{ ["", "janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][m.mois[5:]|int] }}</small>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="grid g-3 mb">
+  <div class="card">
+    <div class="card-head"><h2>Alertes de stock</h2><span class="badge b-alerte">{{ alerts|length }}</span></div>
+    {% for a in alerts %}
+    <a class="cell-product mb" href="{{ url_for('produits.detail', product_id=a.idproduit) }}">
+      {{ thumb(a.idproduit) }}
+      <div><b>{{ a.nomproduit }}</b><div class="dim">{{ a.stock_total }} en stock · minimum {{ a.stockminimum }}</div></div>
+    </a>
+    {% else %}<div class="empty">Aucun produit sous son stock minimum.</div>{% endfor %}
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Livraisons en retard</h2><a class="btn ghost sm" href="{{ url_for('logistique.deliveries', vue='retard') }}">Tout voir</a></div>
+    {% for l in late[:5] %}
+    <a class="cell-product mb" href="{{ url_for('commandes.detail', order_id=l.idcommande) }}">
+      <div class="thumb" style="font-family:var(--font-px2);font-size:12px">#{{ l.idcommande }}</div>
+      <div>
+        <b>{{ l.prenomclient }} {{ l.nomclient }}</b>
+        <div class="dim">prévue {{ l.dateprevue|date_fr }} ·
+          {% if l.dateeffective %}livrée avec {{ l.jours_retard }} j de retard{% else %}<span style="color:var(--pink)">toujours en route (+{{ l.jours_retard }} j)</span>{% endif %}
+        </div>
+      </div>
+    </a>
+    {% else %}<div class="empty">Aucun retard.</div>{% endfor %}
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Top ventes</h2></div>
+    {% for p in top_products %}
+    <a class="cell-product mb" href="{{ url_for('produits.detail', product_id=p.idproduit) }}">
+      {{ thumb(p.idproduit) }}
+      <div><b>{{ p.nomproduit }}</b><div class="dim">{{ p.qte }} vendu(s) · {{ p.ca|euro }}</div></div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h2>Dernières commandes</h2><a class="btn ghost sm" href="{{ url_for('commandes.index') }}">Toutes les commandes</a></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>N°</th><th>Date</th><th>Client</th><th>Statut</th><th class="num">Total</th></tr></thead>
+    <tbody>
+    {% for o in recent %}
+      <tr data-href="{{ url_for('commandes.detail', order_id=o.idcommande) }}">
+        <td><b>#{{ o.idcommande }}</b></td><td>{{ o.datecommande|date_fr }}</td>
+        <td>{{ o.prenomclient }} {{ o.nomclient }}</td><td>{{ status(o.statutcommande) }}</td>
+        <td class="num"><b>{{ o.total|euro }}</b></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}
