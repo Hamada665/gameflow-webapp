@@ -157,3 +157,16 @@ def test_report_queries_give_the_report_results(admin):
     assert "14 ligne(s)" in admin.get("/requetes/R16").get_data(as_text=True)
     assert "14 ligne(s)" in admin.get("/requetes/R16bis").get_data(as_text=True)
     assert "5 ligne(s)" in admin.get("/requetes/R20").get_data(as_text=True)
+
+
+def test_image_cache_returns_304(admin):
+    first = admin.get("/produits/8/image")
+    etag = first.headers["ETag"]
+    again = admin.get("/produits/8/image", headers={"If-None-Match": etag})
+    assert again.status_code == 304
+
+
+def test_ship_options_show_stock_per_warehouse(admin):
+    _new_order(admin, 8, 2)
+    html = admin.get("/commandes/42").get_data(as_text=True)
+    assert "stock suffisant" in html

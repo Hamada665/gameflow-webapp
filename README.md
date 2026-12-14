@@ -67,21 +67,22 @@ export TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/gameflow_
 python -m pytest -v
 ```
 
-30 tests: the database matches the Access file (counts, keys, money conversion, stock =
+32 tests: the database matches the Access file (counts, keys, money conversion, stock =
 entries − exits), authentication and roles, CSRF, every page, and the business scenarios
 (order → shipping → delivery, insufficient stock, partial reception, integrity errors,
-results of the report queries). They run on every push with GitHub Actions.
+results of the report queries, image cache). They run on every push with GitHub Actions.
 
 ## Deploy on Render
 
 1. Push this repository to GitHub.
 2. On Render: **New → Blueprint**, select the repository (`render.yaml` creates the web
-   service and the PostgreSQL database).
-3. Fill in `ADMIN_PASSWORD` and `DEMO_PASSWORD` when asked, then deploy.
+   service in Frankfurt, next to the database).
+3. Fill in `ADMIN_PASSWORD`, `DEMO_PASSWORD` and `DATABASE_URL` (a free PostgreSQL from
+   [Neon](https://neon.com), region Frankfurt) when asked, then deploy.
 
 The start command runs `init-db` before Gunicorn; it is idempotent, so restarts never
-duplicate data. Note: Render's free PostgreSQL expires after 30 days, and a free web
-service sleeps after 15 min of inactivity (first visit takes ~1 min to wake up).
+duplicate data. Note: a free Render web service sleeps after 15 min of inactivity (the first visit
+takes about a minute to wake it up) and Neon suspends an idle database after 5 minutes.
 
 ## Project structure
 

@@ -59,15 +59,15 @@ def detail(order_id):
     delivery = query("SELECT * FROM LIVRAISON WHERE idCommande = %s", (order_id,), one=True)
     warehouses = []
     if order["statutcommande"] in ("En préparation", "Précommande"):
-        # For each warehouse: can it ship every line of the order?
-        for w in query("SELECT * FROM ENTREPOT ORDER BY idEntrepot"):
-            ok = True
-            for line in lines:
-                s = query("SELECT quantiteDisponible FROM STOCK WHERE idProduit = %s AND idEntrepot = %s",
-                          (line["idproduit"], w["identrepot"]), one=True)
-                if not s or s["quantitedisponible"] < line["quantitecommande"]:
-                    ok = False
-            warehouses.append({**w, "ok": ok})
+        # One query: for each warehouse, count the order lines it cannot fully serve
+        warehouses = query(
+            """SELECT E.*, COUNT(*) FILTER (WHERE COALESCE(S.quantiteDisponible, 0) < LC.quantiteCommande) = 0 AS ok
+               FROM ENTREPOT E
+               CROSS JOIN LIGNE_COMMANDE LC
+               LEFT JOIN STOCK S ON S.idEntrepot = E.idEntrepot AND S.idProduit = LC.idProduit
+               WHERE LC.idCommande = %s
+               GROUP BY E.idEntrepot ORDER BY E.idEntrepot""", (order_id,),
+        )
     total = sum(l["montantligne"] for l in lines)
     return render_template("commandes/detail.html", o=order, lines=lines, delivery=delivery, total=total,
                            warehouses=warehouses)

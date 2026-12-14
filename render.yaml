@@ -4,6 +4,8 @@ services:
     name: gameflow
     runtime: python
     plan: free
+    # Same region as the Neon database (AWS eu-central-1, Frankfurt) to keep queries fast
+    region: frankfurt
     buildCommand: pip install -r requirements.txt
     # init-db is idempotent: it creates missing tables, loads the dataset only once
     # and (re)creates the admin/demo accounts from the environment variables

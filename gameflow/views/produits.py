@@ -1,4 +1,6 @@
 """Catalogue: products, pictures, platform compatibility."""
+import zlib
+
 from flask import (Blueprint, Response, abort, flash, redirect, render_template,
                    request, url_for)
 
@@ -102,16 +104,30 @@ def detail(product_id):
 
 @bp.route("/<int:product_id>/image")
 def image(product_id):
-    photo = query("SELECT typeMime, contenu FROM APP_IMAGE_PRODUIT WHERE idProduit = %s", (product_id,), one=True)
-    if photo and request.args.get("sprite") is None:
-        resp = Response(bytes(photo["contenu"]), mimetype=photo["typemime"])
+    """Uploaded photo if any, otherwise the generated pixel sprite.
+
+    One single query, and an ETag + one-day browser cache: the catalogue
+    no longer hits the database 41 times on every visit.
+    """
+    row = query(
+        """SELECT P.nomProduit, P.idCategorie, I.typeMime, I.contenu,
+                  EXTRACT(EPOCH FROM I.dateAjout)::bigint AS version
+           FROM PRODUIT P LEFT JOIN APP_IMAGE_PRODUIT I ON I.idProduit = P.idProduit
+           WHERE P.idProduit = %s""", (product_id,), one=True,
+    )
+    if row is None:
+        abort(404)
+    use_photo = row["contenu"] is not None and request.args.get("sprite") is None
+    etag = f"p{product_id}-{row['version']}" if use_photo else \
+        f"s{product_id}-{zlib.crc32((row['nomproduit'] + str(row['idcategorie'])).encode())}"
+    if request.if_none_match.contains(etag):
+        return Response(status=304, headers={"ETag": f'"{etag}"'})
+    if use_photo:
+        resp = Response(bytes(row["contenu"]), mimetype=row["typemime"])
     else:
-        product = query("SELECT nomProduit, idCategorie FROM PRODUIT WHERE idProduit = %s", (product_id,), one=True)
-        if product is None:
-            abort(404)
-        resp = Response(sprite_svg(product_id, product["nomproduit"], product["idcategorie"]),
-                        mimetype="image/svg+xml")
-    resp.headers["Cache-Control"] = "private, max-age=300"
+        resp = Response(sprite_svg(product_id, row["nomproduit"], row["idcategorie"]), mimetype="image/svg+xml")
+    resp.set_etag(etag)
+    resp.headers["Cache-Control"] = "private, max-age=86400"
     return resp
 
 
