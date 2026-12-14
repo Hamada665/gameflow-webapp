@@ -1,4 +1,4 @@
-# Render Blueprint: one web service + one PostgreSQL database (free plans)
+# Render Blueprint: one web service; the PostgreSQL database is hosted on Neon (free)
 services:
   - type: web
     name: gameflow
@@ -20,12 +20,6 @@ services:
         sync: false
       - key: DEMO_PASSWORD
         sync: false
+      # Neon connection string, pasted in the Render dashboard
       - key: DATABASE_URL
-        fromDatabase:
-          name: gameflow-db
-          property: connectionString
-
-databases:
-  - name: gameflow-db
-    plan: free
-    databaseName: gameflow
+        sync: false
